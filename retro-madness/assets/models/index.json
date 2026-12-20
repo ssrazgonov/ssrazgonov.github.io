@@ -1,0 +1,11 @@
+{
+  "garage": { "json": "garage.json", "bin": "garage.bin" },
+  "raider": { "json": "raider.json", "bin": "raider.bin" },
+  "wolf": { "json": "wolf.json", "bin": "wolf.bin" },
+  "ranger": { "json": "ranger.json", "bin": "ranger.bin" },
+  "ember": { "json": "ember.json", "bin": "ember.bin" },
+  "titan": { "json": "titan.json", "bin": "titan.bin" },
+  "havoc": { "json": "havoc.json", "bin": "havoc.bin" },
+  "riff": { "json": "riff.json", "bin": "riff.bin" },
+  "track": { "json": "track.json", "bin": "track.bin" }
+}

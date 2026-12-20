@@ -1,0 +1,157 @@
+{
+  "id": "garage",
+  "bounds": [
+    [
+      -6.26,
+      -8.18,
+      -1.6
+    ],
+    [
+      6.26,
+      7.17,
+      7.6097
+    ]
+  ],
+  "groups": [
+    {
+      "texture": "garage_floor.jpg",
+      "offset": 0,
+      "count": 144
+    },
+    {
+      "texture": "garage_wood_dark.jpg",
+      "offset": 144,
+      "count": 24
+    },
+    {
+      "texture": "garage_hazard.jpg",
+      "offset": 168,
+      "count": 24
+    },
+    {
+      "texture": "garage_corrugated_red.jpg",
+      "offset": 192,
+      "count": 24
+    },
+    {
+      "texture": "garage_corrugated.jpg",
+      "offset": 216,
+      "count": 18
+    },
+    {
+      "texture": "garage_wall_panel.jpg",
+      "offset": 234,
+      "count": 2058
+    },
+    {
+      "texture": "garage_wall_rust.jpg",
+      "offset": 2292,
+      "count": 60
+    },
+    {
+      "texture": "garage_wall_wrench.jpg",
+      "offset": 2352,
+      "count": 6
+    },
+    {
+      "texture": "garage_wall_flame.jpg",
+      "offset": 2358,
+      "count": 6
+    },
+    {
+      "texture": "garage_windows.jpg",
+      "offset": 2364,
+      "count": 12
+    },
+    {
+      "texture": "garage_door.jpg",
+      "offset": 2376,
+      "count": 6
+    },
+    {
+      "texture": "garage_vent.jpg",
+      "offset": 2382,
+      "count": 6
+    },
+    {
+      "texture": "garage_wall_metal.jpg",
+      "offset": 2388,
+      "count": 168
+    },
+    {
+      "texture": "garage_lamp.jpg",
+      "offset": 2556,
+      "count": 24
+    },
+    {
+      "texture": "garage_shelves.jpg",
+      "offset": 2580,
+      "count": 12
+    },
+    {
+      "texture": "garage_box.jpg",
+      "offset": 2592,
+      "count": 96
+    },
+    {
+      "texture": "garage_shelf_wood.jpg",
+      "offset": 2688,
+      "count": 414
+    },
+    {
+      "texture": "garage_toolbox.jpg",
+      "offset": 3102,
+      "count": 12
+    },
+    {
+      "texture": "garage_cabinet.jpg",
+      "offset": 3114,
+      "count": 78
+    },
+    {
+      "texture": "garage_wrenches.jpg",
+      "offset": 3192,
+      "count": 6
+    },
+    {
+      "texture": "garage_crate.jpg",
+      "offset": 3198,
+      "count": 30
+    },
+    {
+      "texture": "garage_tires.jpg",
+      "offset": 3228,
+      "count": 72
+    },
+    {
+      "texture": "garage_corrugated_dark.jpg",
+      "offset": 3300,
+      "count": 126
+    },
+    {
+      "texture": "garage_barrel_flame.jpg",
+      "offset": 3426,
+      "count": 48
+    },
+    {
+      "texture": "garage_lamp_glow.jpg",
+      "offset": 3474,
+      "count": 36
+    },
+    {
+      "texture": "garage_hazard_barrel.jpg",
+      "offset": 3510,
+      "count": 48
+    },
+    {
+      "texture": "garage_plate_x.jpg",
+      "offset": 3558,
+      "count": 30
+    },
+    {
+      "texture": "garage_plate_bolt.jpg",
+      "offset": 3588,
+      "count": 6
+    }
+  ]
+}

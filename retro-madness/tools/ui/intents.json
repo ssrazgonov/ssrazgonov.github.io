@@ -1,0 +1,826 @@
+{
+  "generatedAt": "2026-12-20T18:37:42.761Z",
+  "base": "http://127.0.0.1:8082",
+  "total": 87,
+  "failed": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "checks": [
+    {
+      "name": "home: плашка 0",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 0
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 0
+      }
+    },
+    {
+      "name": "home: плашка 1",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 1
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 1
+      }
+    },
+    {
+      "name": "home: плашка 2",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 2
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 2
+      }
+    },
+    {
+      "name": "home: плашка 3",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 3
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 3
+      }
+    },
+    {
+      "name": "home: плашка 4",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 4
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 4
+      }
+    },
+    {
+      "name": "home: плашка 5",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 5
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 5
+      }
+    },
+    {
+      "name": "home: кнопка СТАРТ",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 0
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 0
+      }
+    },
+    {
+      "name": "home: фон (не кликабельно)",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "home: cursor над плашкой",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "home: cursor на фоне",
+      "ok": true,
+      "actual": "default",
+      "expected": "default"
+    },
+    {
+      "name": "reset(): pointerMove сразу после reset() → default",
+      "ok": true,
+      "actual": "default",
+      "expected": "default"
+    },
+    {
+      "name": "reset(): pointerDown сразу после reset() → null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "после reset() и рендера intent снова доступен",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 0
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 0
+      }
+    },
+    {
+      "name": "garage: prev",
+      "ok": true,
+      "actual": {
+        "type": "garage:prev"
+      },
+      "expected": {
+        "type": "garage:prev"
+      }
+    },
+    {
+      "name": "garage: next",
+      "ok": true,
+      "actual": {
+        "type": "garage:next"
+      },
+      "expected": {
+        "type": "garage:next"
+      }
+    },
+    {
+      "name": "garage: choose",
+      "ok": true,
+      "actual": {
+        "type": "garage:choose"
+      },
+      "expected": {
+        "type": "garage:choose"
+      }
+    },
+    {
+      "name": "garage: drag по сцене",
+      "ok": true,
+      "actual": {
+        "type": "garage:drag"
+      },
+      "expected": {
+        "type": "garage:drag"
+      }
+    },
+    {
+      "name": "garage: back в титлбаре",
+      "ok": true,
+      "actual": {
+        "type": "back"
+      },
+      "expected": {
+        "type": "back"
+      }
+    },
+    {
+      "name": "garage: cursor grab по сцене",
+      "ok": true,
+      "actual": "grab",
+      "expected": "grab"
+    },
+    {
+      "name": "garage: cursor pointer на ВЫБРАТЬ",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "garage: cursor pointer на стрелке",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "garage: cursor default на нижней панели",
+      "ok": true,
+      "actual": "default",
+      "expected": "default"
+    },
+    {
+      "name": "shop: плашка 0",
+      "ok": true,
+      "actual": {
+        "type": "shop:select",
+        "index": 0
+      },
+      "expected": {
+        "type": "shop:select",
+        "index": 0
+      }
+    },
+    {
+      "name": "shop: плашка 1",
+      "ok": true,
+      "actual": {
+        "type": "shop:select",
+        "index": 1
+      },
+      "expected": {
+        "type": "shop:select",
+        "index": 1
+      }
+    },
+    {
+      "name": "shop: плашка 2",
+      "ok": true,
+      "actual": {
+        "type": "shop:select",
+        "index": 2
+      },
+      "expected": {
+        "type": "shop:select",
+        "index": 2
+      }
+    },
+    {
+      "name": "shop: плашка 3",
+      "ok": true,
+      "actual": {
+        "type": "shop:select",
+        "index": 3
+      },
+      "expected": {
+        "type": "shop:select",
+        "index": 3
+      }
+    },
+    {
+      "name": "shop: action",
+      "ok": true,
+      "actual": {
+        "type": "shop:action"
+      },
+      "expected": {
+        "type": "shop:action"
+      }
+    },
+    {
+      "name": "shop: back",
+      "ok": true,
+      "actual": {
+        "type": "back"
+      },
+      "expected": {
+        "type": "back"
+      }
+    },
+    {
+      "name": "shop: cursor pointer на КУПИТЬ",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "shop: cursor default на панели",
+      "ok": true,
+      "actual": "default",
+      "expected": "default"
+    },
+    {
+      "name": "records: НАЗАД (кнопка)",
+      "ok": true,
+      "actual": {
+        "type": "back"
+      },
+      "expected": {
+        "type": "back"
+      }
+    },
+    {
+      "name": "records: НАЗАД (титлбар)",
+      "ok": true,
+      "actual": {
+        "type": "back"
+      },
+      "expected": {
+        "type": "back"
+      }
+    },
+    {
+      "name": "records: cursor pointer на кнопке",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "records: cursor default в таблице",
+      "ok": true,
+      "actual": "default",
+      "expected": "default"
+    },
+    {
+      "name": "settings: row0 −",
+      "ok": true,
+      "actual": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": -1
+      },
+      "expected": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": -1
+      }
+    },
+    {
+      "name": "settings: row0 +",
+      "ok": true,
+      "actual": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": 1
+      },
+      "expected": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": 1
+      }
+    },
+    {
+      "name": "settings: row0 трек левее",
+      "ok": true,
+      "actual": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": -1
+      },
+      "expected": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": -1
+      }
+    },
+    {
+      "name": "settings: row0 трек правее",
+      "ok": true,
+      "actual": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": 1
+      },
+      "expected": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": 1
+      }
+    },
+    {
+      "name": "settings: row1 −",
+      "ok": true,
+      "actual": {
+        "type": "settings:step",
+        "row": 1,
+        "delta": -1
+      },
+      "expected": {
+        "type": "settings:step",
+        "row": 1,
+        "delta": -1
+      }
+    },
+    {
+      "name": "settings: row1 +",
+      "ok": true,
+      "actual": {
+        "type": "settings:step",
+        "row": 1,
+        "delta": 1
+      },
+      "expected": {
+        "type": "settings:step",
+        "row": 1,
+        "delta": 1
+      }
+    },
+    {
+      "name": "settings: toggle crt",
+      "ok": true,
+      "actual": {
+        "type": "settings:toggle",
+        "key": "crt"
+      },
+      "expected": {
+        "type": "settings:toggle",
+        "key": "crt"
+      }
+    },
+    {
+      "name": "settings: toggle shake",
+      "ok": true,
+      "actual": {
+        "type": "settings:toggle",
+        "key": "shake"
+      },
+      "expected": {
+        "type": "settings:toggle",
+        "key": "shake"
+      }
+    },
+    {
+      "name": "settings: кнопка СБРОСИТЬ",
+      "ok": true,
+      "actual": {
+        "type": "settings:reset"
+      },
+      "expected": {
+        "type": "settings:reset"
+      }
+    },
+    {
+      "name": "settings: клик по строке сброса (не кнопка)",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "settings: back",
+      "ok": true,
+      "actual": {
+        "type": "back"
+      },
+      "expected": {
+        "type": "back"
+      }
+    },
+    {
+      "name": "settings: cursor pointer на тумблере",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "settings: cursor pointer на треке",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "settings: cursor pointer на стрелке",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "confirm: клик по подложке → отмена",
+      "ok": true,
+      "actual": {
+        "type": "settings:reset-cancel"
+      },
+      "expected": {
+        "type": "settings:reset-cancel"
+      }
+    },
+    {
+      "name": "confirm: кнопка ОТМЕНА",
+      "ok": true,
+      "actual": {
+        "type": "settings:reset-cancel"
+      },
+      "expected": {
+        "type": "settings:reset-cancel"
+      }
+    },
+    {
+      "name": "confirm: кнопка СБРОСИТЬ",
+      "ok": true,
+      "actual": {
+        "type": "settings:reset-confirm"
+      },
+      "expected": {
+        "type": "settings:reset-confirm"
+      }
+    },
+    {
+      "name": "confirm: клик по настройкам под модалкой → отмена, не step",
+      "ok": true,
+      "actual": {
+        "type": "settings:reset-cancel"
+      },
+      "expected": {
+        "type": "settings:reset-cancel"
+      }
+    },
+    {
+      "name": "confirm: клик по строке музыки под модалкой → отмена, не step",
+      "ok": true,
+      "actual": {
+        "type": "settings:reset-cancel"
+      },
+      "expected": {
+        "type": "settings:reset-cancel"
+      }
+    },
+    {
+      "name": "confirm: cursor pointer на СБРОСИТЬ",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "confirm: cursor default на подложке",
+      "ok": true,
+      "actual": "default",
+      "expected": "default"
+    },
+    {
+      "name": "confirm: после отмены настройки снова активны",
+      "ok": true,
+      "actual": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": -1
+      },
+      "expected": {
+        "type": "settings:step",
+        "row": 0,
+        "delta": -1
+      }
+    },
+    {
+      "name": "help: НАЗАД (кнопка)",
+      "ok": true,
+      "actual": {
+        "type": "back"
+      },
+      "expected": {
+        "type": "back"
+      }
+    },
+    {
+      "name": "help: НАЗАД (титлбар)",
+      "ok": true,
+      "actual": {
+        "type": "back"
+      },
+      "expected": {
+        "type": "back"
+      }
+    },
+    {
+      "name": "help: cursor pointer на кнопке",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "pause: resume",
+      "ok": true,
+      "actual": {
+        "type": "pause:resume"
+      },
+      "expected": {
+        "type": "pause:resume"
+      }
+    },
+    {
+      "name": "pause: restart",
+      "ok": true,
+      "actual": {
+        "type": "pause:restart"
+      },
+      "expected": {
+        "type": "pause:restart"
+      }
+    },
+    {
+      "name": "pause: menu",
+      "ok": true,
+      "actual": {
+        "type": "pause:menu"
+      },
+      "expected": {
+        "type": "pause:menu"
+      }
+    },
+    {
+      "name": "pause: фон (не кликабельно)",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "pause: cursor pointer на кнопке",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "pause: cursor default на фоне",
+      "ok": true,
+      "actual": "default",
+      "expected": "default"
+    },
+    {
+      "name": "result: again",
+      "ok": true,
+      "actual": {
+        "type": "result:again"
+      },
+      "expected": {
+        "type": "result:again"
+      }
+    },
+    {
+      "name": "result: menu",
+      "ok": true,
+      "actual": {
+        "type": "result:menu"
+      },
+      "expected": {
+        "type": "result:menu"
+      }
+    },
+    {
+      "name": "result: cursor pointer на ЕЩЁ ЗАЕЗД",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "result: cursor pointer на В МЕНЮ",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "result: cursor default в таблице",
+      "ok": true,
+      "actual": "default",
+      "expected": "default"
+    },
+    {
+      "name": "все встреченные intent.type разрешены контрактом",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "e2e: курсор canvas над плашкой ГАРАЖ",
+      "ok": true,
+      "actual": "pointer",
+      "expected": "pointer"
+    },
+    {
+      "name": "e2e: клик по ГАРАЖ → screen=garage",
+      "ok": true,
+      "actual": "garage",
+      "expected": "garage"
+    },
+    {
+      "name": "e2e: intent home:activate index 1",
+      "ok": true,
+      "actual": {
+        "type": "home:activate",
+        "index": 1
+      },
+      "expected": {
+        "type": "home:activate",
+        "index": 1
+      }
+    },
+    {
+      "name": "e2e: стрелка вправо → garageIndex=1",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "e2e: ВЫБРАТЬ → home",
+      "ok": true,
+      "actual": "home",
+      "expected": "home"
+    },
+    {
+      "name": "e2e: intent garage:choose",
+      "ok": true,
+      "actual": {
+        "type": "garage:choose"
+      },
+      "expected": {
+        "type": "garage:choose"
+      }
+    },
+    {
+      "name": "e2e: выбранная машина WOLF",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "e2e: flash success после выбора",
+      "ok": true,
+      "actual": "success",
+      "expected": "success"
+    },
+    {
+      "name": "e2e: в статус-баре WOLF (профиль)",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "e2e: клик по ОРУЖЕЙНАЯ → shop",
+      "ok": true,
+      "actual": "shop",
+      "expected": "shop"
+    },
+    {
+      "name": "e2e: выбран ствол 3 (РАКЕТА)",
+      "ok": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "e2e: покупка без денег → flash.tone=error",
+      "ok": true,
+      "actual": "error",
+      "expected": "error"
+    },
+    {
+      "name": "e2e: текст flash «НЕ ХВАТАЕТ $450»",
+      "ok": true,
+      "actual": "НЕ ХВАТАЕТ $450",
+      "expected": "НЕ ХВАТАЕТ $450"
+    },
+    {
+      "name": "e2e: lastIntent shop:action",
+      "ok": true,
+      "actual": {
+        "type": "shop:action"
+      },
+      "expected": {
+        "type": "shop:action"
+      }
+    },
+    {
+      "name": "view: все поля контракта присутствуют",
+      "ok": true,
+      "actual": [
+        "screen",
+        "profile",
+        "menuIndex",
+        "garageIndex",
+        "shopIndex",
+        "settingsIndex",
+        "pauseIndex",
+        "resultIndex",
+        "result",
+        "resetConfirm",
+        "flash",
+        "now"
+      ],
+      "expected": [
+        "screen",
+        "profile",
+        "menuIndex",
+        "garageIndex",
+        "shopIndex",
+        "settingsIndex",
+        "pauseIndex",
+        "resultIndex",
+        "result",
+        "resetConfirm",
+        "flash",
+        "now"
+      ]
+    },
+    {
+      "name": "view.profile: все поля контракта присутствуют",
+      "ok": true,
+      "actual": [
+        "cash",
+        "points",
+        "ownedWeapons",
+        "selectedWeapon",
+        "selectedCar",
+        "records",
+        "musicVolume",
+        "sfxVolume",
+        "crt",
+        "shake"
+      ],
+      "expected": [
+        "cash",
+        "points",
+        "ownedWeapons",
+        "selectedWeapon",
+        "selectedCar",
+        "records",
+        "musicVolume",
+        "sfxVolume",
+        "crt",
+        "shake"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "raider",
+  "bounds": [
+    [
+      -1.5581,
+      -3.65,
+      0.6887
+    ],
+    [
+      1.558,
+      3.04,
+      4.2
+    ]
+  ],
+  "groups": [
+    {
+      "texture": "car_raider.jpg",
+      "offset": 0,
+      "count": 1980
+    }
+  ]
+}

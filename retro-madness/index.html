@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0e080e">
+  <meta name="description" content="Retro Madness: Промзона — аркадные гонки с перестрелками в духе PS1. Семь машин, четыре ствола, три круга, одна промзона.">
+  <title>Retro Madness — Промзона</title>
+  <link rel="icon" href="./assets/ui/logo.png">
+  <link rel="preload" href="./assets/fonts/RussoOne-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/Oswald-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage" aria-label="Retro Madness — Промзона">
+      <canvas id="view" width="640" height="360" aria-hidden="true"></canvas>
+      <canvas id="ui" width="426" height="240" tabindex="0" role="application" aria-label="Retro Madness: игровой экран. Управление: стрелки, Enter, Escape."></canvas>
+      <div id="crt" aria-hidden="true"></div>
+
+      <div id="loader" role="status" aria-live="polite">
+        <div class="loader-inner">
+          <div class="loader-logo-wrap">
+            <img class="loader-logo" src="./assets/ui/logo.png" alt="Retro Madness" draggable="false">
+          </div>
+          <div class="loader-kicker">АРКАДНЫЕ ГОНКИ НА ВЫЖИВАНИЕ</div>
+          <div class="loader-track">ПРОМЗОНА <span>•</span> 3 КРУГА <span>•</span> 4 МАШИНЫ</div>
+          <div class="loader-bar"><div id="loader-fill"></div></div>
+          <div id="loader-msg">ЗАГРУЗКА ПРОМЗОНЫ…</div>
+        </div>
+      </div>
+
+      <div id="error" hidden role="alert">
+        <img src="./assets/ui/logo.png" alt="" class="error-logo">
+        <h1>СБОЙ ЗАПУСКА</h1>
+        <p id="error-text">Не удалось запустить игру. Нужен браузер с WebGL 2 и включённым аппаратным ускорением.</p>
+        <button id="error-reload" type="button">ПЕРЕЗАГРУЗИТЬ</button>
+      </div>
+
+      <div id="sr-live" class="sr-only" aria-live="polite"></div>
+    </main>
+  </div>
+  <noscript>
+    <p style="color:#ffc137;font-family:monospace;text-align:center">Для игры нужен JavaScript.</p>
+  </noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
