@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Retro Madness — Audio Lab</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face {
+      font-family: 'Russo One';
+      src: url('./assets/fonts/RussoOne-cyrillic-400.woff2') format('woff2');
+      font-weight: 400; font-display: swap;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Russo One';
+      src: url('./assets/fonts/RussoOne-latin-400.woff2') format('woff2');
+      font-weight: 400; font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+    }
+    @font-face {
+      font-family: 'Oswald';
+      src: url('./assets/fonts/Oswald-cyrillic-500.woff2') format('woff2');
+      font-weight: 500; font-display: swap;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Oswald';
+      src: url('./assets/fonts/Oswald-latin-500.woff2') format('woff2');
+      font-weight: 500; font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+    }
+    @font-face {
+      font-family: 'Oswald';
+      src: url('./assets/fonts/Oswald-cyrillic-600.woff2') format('woff2');
+      font-weight: 600; font-display: swap;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Oswald';
+      src: url('./assets/fonts/Oswald-latin-600.woff2') format('woff2');
+      font-weight: 600; font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+    }
+
+    :root {
+      --ink: #0e080e;
+      --ink2: #150d16;
+      --ink3: #1d121d;
+      --panel: #160f17;
+      --panel2: #1c131d;
+      --line: #3a2a25;
+      --line2: #58412f;
+      --gold: #ffc137;
+      --gold-hot: #ffd765;
+      --gold-deep: #c47a1e;
+      --cream: #ffe5bc;
+      --white: #fff6e8;
+      --red: #ff5931;
+      --red-deep: #a82a1d;
+      --lime: #b5e779;
+      --cyan: #62ffff;
+      --muted: #b98f6a;
+      --dim: #7c5f49;
+      --ok: #b5e779;
+      --bad: #ff6b4a;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      color: var(--cream);
+      background:
+        radial-gradient(1100px 500px at 15% -10%, #3a1712 0%, transparent 60%),
+        radial-gradient(900px 500px at 95% 0%, #2c2410 0%, transparent 55%),
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.22) 3px 4px),
+        linear-gradient(180deg, #140c13 0%, #0e080e 55%, #0a060a 100%);
+      font-family: 'Oswald', 'Play', 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 500;
+      letter-spacing: .02em;
+      line-height: 1.38;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+      opacity: .5;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 40px; position: relative; z-index: 1; }
+
+    header.top {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px;
+      padding: 10px 2px 16px; border-bottom: 2px solid var(--gold-deep);
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .mark {
+      width: 54px; height: 54px; flex: 0 0 54px; border-radius: 6px;
+      background: linear-gradient(150deg, var(--gold-hot), var(--red) 58%, #6d1f14);
+      color: var(--ink); display: grid; place-items: center;
+      font-family: 'Russo One', sans-serif; font-size: 25px; letter-spacing: -2px;
+      box-shadow: 0 0 0 2px #1a0f09, 0 6px 18px rgba(0,0,0,.55), inset 0 0 12px rgba(255,255,255,.35);
+      transform: skew(-5deg);
+    }
+    .logo { font-family: 'Russo One', sans-serif; font-size: clamp(23px, 3.4vw, 38px); line-height: .95; color: var(--gold); text-shadow: 0 3px 0 #4a1e10, 0 0 22px rgba(255,150,40,.25); letter-spacing: .01em; }
+    .logo em { color: var(--red); font-style: normal; }
+    .sub { margin-top: 7px; color: var(--muted); font-size: 12.5px; letter-spacing: .13em; text-transform: uppercase; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--line2); background: rgba(14,8,14,.72); padding: 5px 10px 4px;
+      font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+      display: flex; gap: 7px; align-items: baseline; border-radius: 2px;
+    }
+    .chip b { color: var(--gold); font-weight: 600; letter-spacing: .03em; }
+    .chip.on b { color: var(--lime); }
+    .chip.warn b { color: var(--red); }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 14px; }
+    .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .full { grid-column: 1 / -1; }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(30,19,30,.94), rgba(17,11,18,.96));
+      border: 1px solid var(--line); border-radius: 4px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,220,160,.06);
+      padding: 14px 15px 15px; position: relative; min-width: 0;
+    }
+    .panel::before {
+      content: ''; position: absolute; left: 0; top: 0; width: 42px; height: 3px; background: var(--gold);
+    }
+    .panel h2 {
+      margin: 0 0 11px; font-family: 'Russo One', sans-serif; font-weight: 400;
+      font-size: 14.5px; letter-spacing: .09em; color: var(--gold-hot); text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .panel h2 small { font-family: 'Oswald', sans-serif; color: var(--dim); font-size: 11.5px; letter-spacing: .06em; font-weight: 500; }
+    .hint { color: var(--dim); font-size: 12px; margin-top: 9px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row + .row { margin-top: 10px; }
+
+    button {
+      font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .06em;
+      color: var(--cream); background: linear-gradient(180deg, #2c1f2b, #1a121b);
+      border: 1px solid var(--line2); border-bottom-color: #241811; border-radius: 3px;
+      padding: 8px 13px; cursor: pointer; text-transform: uppercase;
+      transition: transform .06s ease, background .12s ease, color .12s ease, border-color .12s ease;
+      box-shadow: inset 0 1px 0 rgba(255,220,160,.08), 0 2px 0 #0a060a;
+      user-select: none;
+    }
+    button:hover { border-color: var(--gold-deep); color: var(--gold-hot); background: linear-gradient(180deg, #3a2733, #211521); }
+    button:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255,220,160,.08), 0 1px 0 #0a060a; }
+    button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    button.primary {
+      color: #1a0e06; background: linear-gradient(180deg, var(--gold-hot), var(--gold) 55%, var(--gold-deep));
+      border-color: #ffe09a; text-shadow: 0 1px 0 rgba(255,255,255,.35); box-shadow: 0 2px 0 #5d3b13, 0 0 18px rgba(255,180,60,.2);
+    }
+    button.primary:hover { color: #160b04; background: linear-gradient(180deg, #ffe58a, var(--gold-hot) 55%, #d78922); }
+    button.danger { color: #ffd9cf; border-color: #6c2a20; background: linear-gradient(180deg, #3c1c18, #221110); }
+    button.danger:hover { color: #fff; border-color: var(--red); background: linear-gradient(180deg, #5a251d, #2c1512); }
+    button[aria-pressed="true"] { border-color: var(--lime); color: var(--lime); background: linear-gradient(180deg, #27331c, #172010); }
+    button:disabled { opacity: .45; cursor: progress; }
+    button.is-flash { animation: flashBtn .22s ease; }
+    @keyframes flashBtn { 0% { filter: brightness(1.9); transform: translateY(1px); } 100% { filter: brightness(1); } }
+
+    .progress { height: 10px; margin: 13px 0 8px; background: #0b070b; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; position: relative; }
+    .progress i {
+      display: block; height: 100%; width: 0%; background: repeating-linear-gradient(90deg, var(--gold) 0 9px, var(--gold-deep) 9px 11px);
+      transition: width .12s linear; box-shadow: 0 0 10px rgba(255,190,70,.45);
+    }
+    .play-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .play-meta b { color: var(--white); font-weight: 600; }
+    .play-meta .pos { color: var(--gold-hot); font-variant-numeric: tabular-nums; }
+
+    .sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 12px; }
+    .slider { display: grid; grid-template-columns: 84px 1fr 42px; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .slider output { color: var(--gold); font-variant-numeric: tabular-nums; text-align: right; }
+    input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; background: #0b070b; border: 1px solid var(--line); border-radius: 2px; outline: none; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 13px; height: 18px; background: linear-gradient(180deg, var(--gold-hot), var(--gold-deep)); border: 1px solid #ffe1a0; border-radius: 2px; cursor: pointer; box-shadow: 0 0 8px rgba(255,180,60,.35); }
+    input[type=range]::-moz-range-thumb { width: 13px; height: 18px; background: var(--gold); border: 1px solid #ffe1a0; border-radius: 2px; cursor: pointer; }
+    input[type=range]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .engine-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line); }
+    .engine-line .slider { flex: 1 1 240px; }
+
+    .meters { margin-top: 13px; display: grid; gap: 6px; }
+    .meter { display: grid; grid-template-columns: 64px 1fr 56px; align-items: center; gap: 8px; font-size: 11.5px; letter-spacing: .08em; color: var(--muted); }
+    .meter .bar { height: 8px; background: #0a070a; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+    .meter .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--lime), var(--gold) 62%, var(--red)); transition: width .08s linear; }
+    .meter b { color: var(--gold-hot); text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; font-size: 11.5px; white-space: nowrap; }
+
+    canvas#scope { width: 100%; height: auto; display: block; background: #090609; border: 1px solid var(--line); border-radius: 2px; image-rendering: auto; }
+    .scope-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 11.5px; color: var(--dim); }
+    .scope-legend i { display: inline-block; width: 10px; height: 3px; margin-right: 6px; vertical-align: middle; }
+
+    .sfx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .sfx-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; text-transform: none; letter-spacing: .01em; text-align: left; min-width: 0; }
+    .sfx-btn .nm { font-family: 'Russo One', sans-serif; font-size: 12px; color: var(--gold-hot); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .sfx-btn .ru { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .sfx-btn:hover .nm { color: var(--white); }
+    .sfx-btn.playable .nm::after { content: ' ▸'; color: var(--red); }
+
+    .songs { display: grid; gap: 10px; }
+    .song-card { border: 1px solid var(--line); background: rgba(9,6,9,.55); padding: 10px 11px; border-radius: 3px; }
+    .song-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .song-head .t { font-family: 'Russo One', sans-serif; color: var(--gold-hot); font-size: 16px; letter-spacing: .03em; }
+    .song-head .m { font-size: 12px; color: var(--muted); }
+    .song-head .m b { color: var(--cream); font-weight: 500; }
+    .tracks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .track-tag { font-size: 11px; padding: 2px 6px 1px; border: 1px solid var(--line); color: var(--muted); border-radius: 2px; background: rgba(255,200,120,.03); white-space: nowrap; }
+    .track-tag b { color: var(--cream); font-weight: 500; }
+    .track-tag.drums { border-color: #6b3a22; color: #ffb07a; }
+
+    .status-line { font-size: 12.5px; color: var(--muted); margin: 4px 0 10px; min-height: 20px; }
+    .status-line.ok { color: var(--lime); }
+    .status-line.bad { color: var(--bad); }
+    .diag-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge { font-size: 12px; padding: 4px 9px 3px; border: 1px solid var(--line2); border-radius: 2px; color: var(--muted); background: rgba(9,6,9,.5); }
+    .badge.ok { color: var(--lime); border-color: #4f6b2b; }
+    .badge.bad { color: var(--bad); border-color: #7a2c1f; }
+    .table-wrap { max-height: 265px; overflow: auto; border: 1px solid var(--line); border-radius: 2px; background: rgba(8,5,8,.55); margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td { padding: 4px 7px; text-align: left; border-bottom: 1px solid rgba(88,65,47,.35); white-space: nowrap; }
+    th { position: sticky; top: 0; background: #1b121c; color: var(--gold); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; font-size: 10.5px; z-index: 1; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.ok { color: var(--lime); }
+    td.bad { color: var(--bad); }
+    .diag-section-title { font-family: 'Russo One', sans-serif; font-size: 12px; color: var(--gold-hot); letter-spacing: .06em; margin: 12px 0 4px; text-transform: uppercase; }
+    .dl-link { display: inline-block; font-size: 12px; color: var(--cyan); border: 1px solid #2c5a5a; padding: 4px 9px; border-radius: 2px; text-decoration: none; background: rgba(20,60,60,.18); }
+    .dl-link:hover { color: #fff; border-color: var(--cyan); }
+
+    #log { max-height: 190px; overflow: auto; font-family: 'Consolas', 'Cascadia Mono', monospace; font-size: 11.5px; line-height: 1.55; color: #cbb89b; background: rgba(7,5,7,.7); border: 1px solid var(--line); padding: 8px 10px; border-radius: 2px; }
+    #log .ln { display: flex; gap: 8px; }
+    #log .ts { color: var(--dim); flex: 0 0 auto; }
+    #log .msg.ok { color: var(--lime); }
+    #log .msg.warn { color: var(--gold-hot); }
+    #log .msg.err { color: var(--bad); }
+
+    footer { margin-top: 18px; color: var(--dim); font-size: 11.5px; letter-spacing: .06em; text-align: center; }
+    .kbd { font-family: monospace; color: var(--cream); background: #241722; border: 1px solid var(--line2); border-radius: 2px; padding: 0 4px; font-size: 11px; }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .full { grid-column: auto; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 12px 12px 30px; }
+      .sliders { grid-template-columns: 1fr; }
+      .sfx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brand { gap: 10px; }
+      .mark { width: 44px; height: 44px; flex-basis: 44px; font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">RM</div>
+      <div>
+        <div class="logo">RETRO <em>MADNESS</em> <span style="color:var(--cream);font-size:.58em">// AUDIO LAB</span></div>
+        <div class="sub">Poet.mid · RedSector.mid · собственный SMF-парсер и WebAudio-синтезатор</div>
+      </div>
+    </div>
+    <div class="chips" id="chips" aria-live="polite">
+      <span class="chip" id="chip-unlocked">UNLOCKED <b>—</b></span>
+      <span class="chip" id="chip-ctx">CTX <b>—</b></span>
+      <span class="chip" id="chip-music">MUSIC <b>—</b></span>
+      <span class="chip" id="chip-bpm">BPM <b>—</b></span>
+      <span class="chip" id="chip-pos">POS <b>—</b></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="col">
+      <section class="panel" id="transport">
+        <h2>Транспорт <small>createAudio() → unlock / playMusic / pause / resume / stop</small></h2>
+        <div class="row">
+          <button id="btn-unlock" class="primary" title="Создать/возобновить AudioContext (жест пользователя)">UNLOCK AUDIO</button>
+          <button id="btn-menu" data-music="menu">Poet · меню</button>
+          <button id="btn-race" data-music="race">RedSector · заезд</button>
+          <button id="btn-pause">Пауза</button>
+          <button id="btn-resume">Resume</button>
+          <button id="btn-stop" class="danger">Стоп</button>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="pos-fill"></i></div>
+        <div class="play-meta">
+          <span id="meta-track">Трек: <b>—</b></span>
+          <span id="meta-bpm">BPM: <b>—</b></span>
+          <span id="meta-pos" class="pos">0:00.00 / 0:00.00</span>
+        </div>
+        <div class="sliders">
+          <label class="slider">Музыка <input id="vol-music" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Громкость музыки"> <output id="vol-music-out">0.80</output></label>
+          <label class="slider">Эффекты <input id="vol-sfx" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Громкость эффектов"> <output id="vol-sfx-out">0.85</output></label>
+        </div>
+        <div class="engine-line">
+          <button id="btn-engine" aria-pressed="false">Гул двигателя: выкл</button>
+          <label class="slider" style="flex:1 1 220px">Обороты <input id="speed-engine" type="range" min="0" max="1" step="0.01" value="0.55" aria-label="Обороты двигателя"> <output id="speed-engine-out">0.55</output></label>
+        </div>
+        <div class="meters" aria-label="Уровни сигнала">
+          <div class="meter"><span>MUSIC</span><div class="bar"><i id="meter-music"></i></div><b id="db-music">-∞</b></div>
+          <div class="meter"><span>SFX</span><div class="bar"><i id="meter-sfx"></i></div><b id="db-sfx">-∞</b></div>
+          <div class="meter"><span>MASTER</span><div class="bar"><i id="meter-master"></i></div><b id="db-master">-∞</b></div>
+        </div>
+        <div class="hint" id="unlock-hint">Звук ждёт жеста пользователя: нажмите <span class="kbd">UNLOCK AUDIO</span> или любую кнопку. До unlock вызовы SFX безопасно игнорируются, а <span class="kbd">playMusic()</span> запоминает трек.</div>
+      </section>
+
+      <section class="panel" id="visual">
+        <h2>Осциллоскоп и спектр <small>живые данные AnalyserNode (master / music / sfx)</small></h2>
+        <canvas id="scope" width="960" height="320" aria-label="Осциллограмма и спектр"></canvas>
+        <div class="scope-legend">
+          <span><i style="background:var(--gold)"></i>master (после лимитера)</span>
+          <span><i style="background:var(--cyan)"></i>music (до мастера)</span>
+          <span><i style="background:var(--red)"></i>sfx</span>
+          <span>спектр: music 40 Гц – 12 кГц (лог)</span>
+        </div>
+      </section>
+
+      <section class="panel" id="sfx-panel">
+        <h2>SFX <small>18 синтезированных эффектов, без сэмплов</small></h2>
+        <div id="sfx-grid" class="sfx-grid"></div>
+        <div class="hint">Клик = жест пользователя: при необходимости выполняется unlock, затем звук уходит в отдельную SFX-шину. В игре <span class="kbd">race.js</span> передаёт <span class="kbd">{ byPlayer, targetPlayer }</span> — чужие выстрелы тише, попадания по игроку заметнее.</div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" id="songs-panel">
+        <h2>Композиции <small>реальные SMF, собранные из source/music/songs.js</small></h2>
+        <div id="songs" class="songs"><div class="hint">Загрузка MIDI…</div></div>
+      </section>
+
+      <section class="panel" id="diag-panel">
+        <h2>Диагностика <small>OfflineAudioContext: пики, спектр, баланс, петля, SFX</small></h2>
+        <div class="row">
+          <button id="btn-diag" class="primary">Запустить офлайн-диагностику</button>
+          <button id="btn-clear-log">Очистить лог</button>
+        </div>
+        <div id="diag-status" class="status-line">Не запускалась. Проверит: отсутствие клиппинга, RMS/крест-фактор, спектральные полосы, баланс инструментов, склейку петли, все 18 SFX и худший случай «металл + все SFX».</div>
+        <div id="diag-summary" class="diag-summary"></div>
+        <div id="diag-tables"></div>
+        <div id="diag-downloads" class="row" style="margin-top:10px"></div>
+        <div class="hint">Диагностика рендерит ~2.5 минуты аудио в OfflineAudioContext (обычно 30–60 с). Живой звук при этом не затрагивается. WAV-файлы и спектрограммы сохраняются в <span class="kbd">tests/audio/artifacts/</span> браузерным тестом.</div>
+      </section>
+
+      <section class="panel" id="log-panel">
+        <h2>Лог <small>события страницы и API</small></h2>
+        <div id="log" role="log" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer>RETRO MADNESS · звуковая подсистема · <span class="kbd">src/audio/index.js</span> → <span class="kbd">createAudio()</span> · Poet.mid 144 BPM / RedSector.mid 176 BPM · без внешних библиотек и CDN</footer>
+</div>
+
+<script type="module">
+  import { createAudio } from './src/audio/index.js';
+  import { runDiagnostics } from './tools/audio/diagnostics.mjs';
+
+  const $ = (sel) => document.querySelector(sel);
+  const fmtTime = (sec) => {
+    if (!Number.isFinite(sec)) return '—';
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    return `${m}:${(s - m * 60).toFixed(2).padStart(5, '0')}`;
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const SFX_RU = {
+    ui_move: 'курсор меню', ui_select: 'подтверждение', ui_back: 'назад', buy: 'покупка', error: 'ошибка',
+    shoot_mg: 'пулемёт', shoot_shotgun: 'дробовик', shoot_rocket: 'пуск ракеты', mine_drop: 'сброс мины',
+    explosion: 'взрыв', hit: 'попадание', shield_hit: 'щит', countdown: 'отсчёт', go: 'старт',
+    finish: 'финиш', respawn: 'возрождение', low_hp: 'мало HP', bump: 'таран',
+  };
+  const SFX_ORDER = [
+    'ui_move', 'ui_select', 'ui_back', 'buy', 'error',
+    'shoot_mg', 'shoot_shotgun', 'shoot_rocket', 'mine_drop', 'explosion',
+    'hit', 'shield_hit', 'countdown', 'go', 'finish', 'respawn', 'low_hp', 'bump',
+  ];
+
+  // --- публичный объект для отладки/автотестов (не часть игрового API) ---
+  const testApi = {
+    ready: false,
+    error: null,
+    audio: null,
+    debug: null,
+    apiKeys: [],
+    getState: null,
+    logs: [],
+    lastDiagnostics: null,
+    runDiagnostics: null,
+  };
+  window.__audioTest = testApi;
+
+  let audio = null;
+  let debug = null;
+  let engineOn = false;
+  let engineSpeed = 0.55;
+  let diagRunning = false;
+  let diagTimer = null;
+  let downloadUrls = [];
+  const logs = [];
+  let lastLogAt = 0;
+
+  function log(msg, tone = 'info') {
+    const now = new Date();
+    const ts = now.toLocaleTimeString('ru-RU', { hour12: false }) + '.' + String(now.getMilliseconds()).padStart(3, '0');
+    logs.push({ t: now.getTime(), tone, msg });
+    testApi.logs = logs;
+    const el = $('#log');
+    if (el) {
+      const line = document.createElement('div');
+      line.className = 'ln';
+      line.innerHTML = `<span class="ts">${esc(ts)}</span><span class="msg ${tone}">${esc(msg)}</span>`;
+      el.appendChild(line);
+      while (el.children.length > 260) el.removeChild(el.firstChild);
+      el.scrollTop = el.scrollHeight;
+    }
+  }
+  testApi.log = (m, t) => log(m, t || 'info');
+
+  function setChip(id, value, cls) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.querySelector('b').textContent = value;
+    el.classList.toggle('on', cls === 'on');
+    el.classList.toggle('warn', cls === 'warn');
+  }
+
+  function updateHint() {
+    const el = $('#unlock-hint');
+    if (!el || !audio) return;
+    const st = audio.getState();
+    if (st.unlocked && st.ctxState === 'running') {
+      el.innerHTML = 'Аудио разблокировано. Музыка идёт через <span class="kbd">musicBus</span> → мастер-компрессор → мягкий лимитер, SFX — через отдельную <span class="kbd">sfxBus</span>.';
+      return;
+    }
+    if (st.unlocked && st.ctxState !== 'running') {
+      el.innerHTML = `Контекст создан, но состояние <span class="kbd">${esc(st.ctxState)}</span> — нажмите <span class="kbd">UNLOCK AUDIO</span> ещё раз из жеста (клик/клавиша).`;
+      return;
+    }
+    el.innerHTML = 'Звук ждёт жеста пользователя: нажмите <span class="kbd">UNLOCK AUDIO</span> или любую кнопку. До unlock вызовы SFX безопасно игнорируются, а <span class="kbd">playMusic()</span> запоминает трек.';
+  }
+
+  async function ensureUnlocked() {
+    if (!audio) return false;
+    try {
+      const st = audio.getState();
+      if (st.unlocked && st.ctxState === 'running') return true;
+      const ok = await audio.unlock();
+      const after = audio.getState();
+      log(`unlock(): ${ok ? 'ok' : 'resume не подтверждён'} · ctx=${after.ctxState} · music=${after.music || '—'}`, after.ctxState === 'running' ? 'ok' : 'warn');
+      updateHint();
+      if (after.ctxState === 'running' && after.music && after.music !== '—') {
+        // если трек был запрошен до unlock — playMusic уже стартовал изнутри unlock()
+      }
+      return after.ctxState === 'running';
+    } catch (err) {
+      log('unlock() ошибка: ' + (err && err.message ? err.message : err), 'err');
+      return false;
+    }
+  }
+
+  function buildSfxButtons() {
+    const grid = $('#sfx-grid');
+    grid.innerHTML = '';
+    for (const name of SFX_ORDER) {
+      const b = document.createElement('button');
+      b.className = 'sfx-btn playable';
+      b.dataset.sfx = name;
+      b.title = `audio.sfx('${name}')`;
+      b.innerHTML = `<span class="nm">${esc(name)}</span><span class="ru">${esc(SFX_RU[name] || '')}</span>`;
+      b.addEventListener('click', async () => {
+        const ok = await ensureUnlocked();
+        if (!ok) { log(`sfx('${name}'): контекст не запущен — звук не сыгран`, 'warn'); return; }
+        const played = audio.sfx(name);
+        log(`sfx('${name}') → ${played ? 'запланирован' : 'неизвестное имя'}`, played ? 'ok' : 'warn');
+        b.classList.remove('is-flash');
+        void b.offsetWidth;
+        b.classList.add('is-flash');
+      });
+      grid.appendChild(b);
+    }
+  }
+
+  function renderSongs(info) {
+    const root = $('#songs');
+    if (!root || !info) return;
+    root.innerHTML = '';
+    for (const mode of ['menu', 'race']) {
+      const s = info[mode];
+      if (!s) continue;
+      const card = document.createElement('div');
+      card.className = 'song-card';
+      const tracks = s.tracks.filter((t) => t.notes > 0).map((t) => {
+        const cls = t.drum ? 'track-tag drums' : 'track-tag';
+        return `<span class="${cls}"><b>${esc(t.name)}</b>${t.drum ? ' · ch 9' : ` · prog ${t.program}`} · ${t.notes} нот</span>`;
+      }).join('');
+      card.innerHTML = `
+        <div class="song-head">
+          <span class="t">${esc(s.title)}</span>
+          <span class="m">${mode === 'menu' ? 'меню' : 'заезд'} · <b>${s.bpm.toFixed(2)} BPM</b> · цикл <b>${fmtTime(s.loopDuration)}</b> (${s.loopDuration.toFixed(3)} с) · <b>${s.noteCount}</b> нот · ${s.tracks.length} дорожек · SMF format ${s.format}, ${s.ppq} PPQ</span>
+        </div>
+        <div class="m" style="font-size:12px;color:var(--muted)">${esc(s.tempos.map((t) => `${t.microseconds} мкс/четверть (${t.bpm.toFixed(3)} BPM)`).join(' · '))} · размер ${s.timeSignatures.map((t) => `${t.numerator}/${t.denominator}`).join(', ') || '—'} · маркеры: ${esc(s.markers.join(', ') || '—')}</div>
+        <div class="tracks">${tracks}</div>`;
+      root.appendChild(card);
+    }
+  }
+
+  function updateMeters(levels) {
+    for (const kind of ['music', 'sfx', 'master']) {
+      const lv = levels[kind];
+      if (!lv) continue;
+      const bar = document.getElementById(`meter-${kind}`);
+      const db = document.getElementById(`db-${kind}`);
+      if (bar) {
+        const pct = Math.max(0, Math.min(100, ((lv.rmsDb + 54) / 54) * 100));
+        bar.style.width = pct.toFixed(1) + '%';
+      }
+      if (db) {
+        db.textContent = lv.rms > 0 ? `${lv.rmsDb.toFixed(1)} dB` : '-∞';
+        db.title = `peak ${lv.peak.toFixed(3)}`;
+      }
+    }
+  }
+
+  function updateTransportUI() {
+    if (!audio) return;
+    const st = audio.getState();
+    const pb = debug ? debug.getPlayback() : null;
+    const info = debug ? debug.getSongInfo() : null;
+    setChip('chip-unlocked', st.unlocked ? 'да' : 'нет', st.unlocked ? 'on' : 'warn');
+    setChip('chip-ctx', st.ctxState, st.ctxState === 'running' ? 'on' : (st.unlocked ? 'warn' : ''));
+    setChip('chip-music', pb && pb.mode ? (pb.mode === 'menu' ? 'Poet' : 'RedSector') + (pb.paused ? ' ⏸' : '') : '—', pb && pb.mode && !pb.paused ? 'on' : '');
+    const bpm = pb && pb.bpm ? pb.bpm.toFixed(1) : '—';
+    setChip('chip-bpm', bpm, '');
+    const pos = pb ? pb.position : 0;
+    setChip('chip-pos', pb && pb.mode ? fmtTime(pos) : '—', '');
+    const trackEl = $('#meta-track');
+    if (trackEl) {
+      const mode = pb && pb.mode;
+      trackEl.innerHTML = `Трек: <b>${mode ? (mode === 'menu' ? 'Poet (меню)' : 'RedSector (заезд)') : '—'}</b>${pb && pb.paused ? ' · пауза' : ''}`;
+    }
+    const bpmEl = $('#meta-bpm');
+    if (bpmEl) bpmEl.innerHTML = `BPM: <b>${bpm}</b> · lookahead ${debug ? debug.config.lookahead : '—'} с`;
+    const posEl = $('#meta-pos');
+    if (posEl && pb && pb.mode && info) {
+      posEl.textContent = `${fmtTime(pos)} / ${fmtTime(pb.loopDuration)}`;
+      const fill = $('#pos-fill');
+      if (fill) fill.style.width = (Math.max(0, Math.min(1, pos / Math.max(0.001, pb.loopDuration))) * 100).toFixed(2) + '%';
+    } else {
+      if (posEl) posEl.textContent = '0:00.00 / 0:00.00';
+      const fill = $('#pos-fill');
+      if (fill) fill.style.width = '0%';
+    }
+    updateHint();
+  }
+
+  // --- Живой осциллоскоп/спектр ---
+  const scope = $('#scope');
+  const sctx = scope ? scope.getContext('2d') : null;
+  let lastScopeAt = 0;
+  let lastMeterAt = 0;
+  let scopeData = { master: null, music: null, sfx: null, bins: null };
+
+  function drawScope(now) {
+    if (!sctx || !scope) return;
+    const W = scope.width;
+    const H = scope.height;
+    sctx.clearRect(0, 0, W, H);
+    // фон + сетка
+    sctx.fillStyle = '#090609';
+    sctx.fillRect(0, 0, W, H);
+    sctx.strokeStyle = 'rgba(88,65,47,.35)';
+    sctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += W / 12) {
+      sctx.beginPath(); sctx.moveTo(x + .5, 0); sctx.lineTo(x + .5, H); sctx.stroke();
+    }
+    for (let y = 0; y <= H; y += H / 8) {
+      sctx.beginPath(); sctx.moveTo(0, y + .5); sctx.lineTo(W, y + .5); sctx.stroke();
+    }
+    const mid = H * 0.3;
+    sctx.strokeStyle = 'rgba(255,193,55,.28)';
+    sctx.beginPath(); sctx.moveTo(0, mid); sctx.lineTo(W, mid); sctx.stroke();
+
+    const drawWave = (arr, color, gain) => {
+      if (!arr) return;
+      sctx.strokeStyle = color;
+      sctx.lineWidth = 1.35;
+      sctx.beginPath();
+      const n = arr.length;
+      const step = Math.max(1, Math.floor(n / W));
+      for (let x = 0; x < W; x++) {
+        const i = Math.min(n - 1, x * step);
+        const v = Math.max(-1, Math.min(1, arr[i] * gain));
+        const y = mid - v * (H * 0.26);
+        if (x === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      }
+      sctx.stroke();
+    };
+    drawWave(scopeData.music, 'rgba(98,255,255,.48)', 1.4);
+    drawWave(scopeData.sfx, 'rgba(255,89,49,.62)', 1.3);
+    drawWave(scopeData.master, '#ffc137', 1.15);
+
+    // спектр в нижней части
+    const bins = scopeData.bins;
+    if (bins && bins.length) {
+      const specTop = H * 0.56;
+      const specH = H - specTop - 8;
+      const sr = scopeData.sampleRate || 48000;
+      const fftSize = scopeData.fftSize || 2048;
+      const binHz = sr / fftSize;
+      const fMin = 40;
+      const fMax = 12000;
+      const bars = 96;
+      const bw = W / bars;
+      for (let b = 0; b < bars; b++) {
+        const f0 = fMin * Math.pow(fMax / fMin, b / bars);
+        const f1 = fMin * Math.pow(fMax / fMin, (b + 1) / bars);
+        const i0 = Math.max(1, Math.floor(f0 / binHz));
+        const i1 = Math.min(bins.length - 1, Math.max(i0, Math.floor(f1 / binHz)));
+        let v = 0;
+        for (let i = i0; i <= i1; i++) v = Math.max(v, bins[i]);
+        const h = Math.pow(v / 255, 1.55) * specH;
+        const g = sctx.createLinearGradient(0, specTop + specH, 0, specTop + specH - h);
+        g.addColorStop(0, 'rgba(196,122,30,.5)');
+        g.addColorStop(.7, 'rgba(255,193,55,.85)');
+        g.addColorStop(1, 'rgba(255,240,190,.95)');
+        sctx.fillStyle = g;
+        sctx.fillRect(b * bw + 1, specTop + specH - h, Math.max(1, bw - 2), h);
+      }
+      sctx.fillStyle = 'rgba(185,143,106,.7)';
+      sctx.font = '10px Oswald, sans-serif';
+      sctx.fillText('40 Гц', 6, H - 2);
+      sctx.fillText('250', W * 0.32, H - 2);
+      sctx.fillText('1 кГц', W * 0.56, H - 2);
+      sctx.fillText('4 кГц', W * 0.78, H - 2);
+      sctx.fillText('12 кГц', W - 44, H - 2);
+    }
+    if (!audio || !audio.getState().unlocked) {
+      sctx.fillStyle = 'rgba(255,229,188,.75)';
+      sctx.font = '600 16px Oswald, sans-serif';
+      sctx.fillText('Нажмите UNLOCK AUDIO — здесь появится живой сигнал', 22, H / 2 - 6);
+    }
+  }
+
+  function frameLoop(now) {
+    requestAnimationFrame(frameLoop);
+    if (!audio || !debug) return;
+    const unlocked = audio.getState().unlocked;
+    if (unlocked) {
+      const ans = debug.getAnalysers() || debug.enableAnalysers();
+      if (ans) {
+        if (now - lastScopeAt > 32) {
+          lastScopeAt = now;
+          if (!scopeData.master || scopeData.master.length !== ans.master.fftSize) {
+            scopeData.master = new Float32Array(ans.master.fftSize);
+            scopeData.music = new Float32Array(ans.music.fftSize);
+            scopeData.sfx = new Float32Array(ans.sfx.fftSize);
+          }
+          ans.master.getFloatTimeDomainData(scopeData.master);
+          ans.music.getFloatTimeDomainData(scopeData.music);
+          ans.sfx.getFloatTimeDomainData(scopeData.sfx);
+          const sp = debug.getSpectrum('music');
+          if (sp) {
+            scopeData.bins = sp.bins;
+            scopeData.sampleRate = sp.sampleRate;
+            scopeData.fftSize = sp.fftSize;
+          }
+        }
+        if (now - lastMeterAt > 70) {
+          lastMeterAt = now;
+          updateMeters({ music: debug.getLevels('music'), sfx: debug.getLevels('sfx'), master: debug.getLevels('master') });
+        }
+      }
+    }
+    drawScope(now);
+    if (now - lastLogAt > 100) {
+      lastLogAt = now;
+      updateTransportUI();
+    }
+  }
+
+  function bindTransport() {
+    $('#btn-unlock').addEventListener('click', async () => {
+      await ensureUnlocked();
+      updateTransportUI();
+    });
+    for (const b of document.querySelectorAll('[data-music]')) {
+      b.addEventListener('click', async () => {
+        const ok = await ensureUnlocked();
+        if (!ok) { log('playMusic: контекст не запущен — трек запомнен до unlock', 'warn'); }
+        const mode = b.dataset.music;
+        audio.playMusic(mode);
+        log(`playMusic('${mode}') → ${mode === 'menu' ? 'Poet.mid' : 'RedSector.mid'}${ok ? '' : ' (до unlock)'}`, 'ok');
+        updateTransportUI();
+      });
+    }
+    $('#btn-pause').addEventListener('click', () => {
+      audio.pauseMusic();
+      log('pauseMusic() — позиция заморожена, голоса погашены', 'ok');
+      updateTransportUI();
+    });
+    $('#btn-resume').addEventListener('click', async () => {
+      await ensureUnlocked();
+      audio.resumeMusic();
+      log('resumeMusic() — планировщик продолжает с сохранённой позиции', 'ok');
+      updateTransportUI();
+    });
+    $('#btn-stop').addEventListener('click', () => {
+      audio.stopMusic();
+      log('stopMusic() — генерация снята, музыкальная шина погашена', 'ok');
+      updateTransportUI();
+    });
+    $('#btn-engine').addEventListener('click', async () => {
+      const ok = await ensureUnlocked();
+      engineOn = !engineOn;
+      engineSpeed = Number($('#speed-engine').value);
+      audio.setEngine(engineOn, engineSpeed);
+      const b = $('#btn-engine');
+      b.setAttribute('aria-pressed', engineOn ? 'true' : 'false');
+      b.textContent = engineOn ? 'Гул двигателя: вкл' : 'Гул двигателя: выкл';
+      log(`setEngine(${engineOn}, ${engineSpeed.toFixed(2)})${ok ? '' : ' (до unlock)'}`, 'ok');
+    });
+    $('#speed-engine').addEventListener('input', () => {
+      engineSpeed = Number($('#speed-engine').value);
+      $('#speed-engine-out').textContent = engineSpeed.toFixed(2);
+      if (engineOn && audio) audio.setEngine(true, engineSpeed);
+    });
+    $('#vol-music').addEventListener('input', () => {
+      const v = Number($('#vol-music').value);
+      $('#vol-music-out').textContent = v.toFixed(2);
+      if (audio) audio.setMusicVolume(v);
+    });
+    $('#vol-sfx').addEventListener('input', () => {
+      const v = Number($('#vol-sfx').value);
+      $('#vol-sfx-out').textContent = v.toFixed(2);
+      if (audio) audio.setSfxVolume(v);
+    });
+    $('#btn-clear-log').addEventListener('click', () => {
+      logs.length = 0;
+      testApi.logs = logs;
+      $('#log').innerHTML = '';
+      log('Лог очищен', 'info');
+    });
+    $('#btn-diag').addEventListener('click', () => runDiagnosticsUI());
+  }
+
+  // --- Диагностика ---
+  function renderDiagnostics(result) {
+    const { report, wavs } = result;
+    const summary = $('#diag-summary');
+    const tables = $('#diag-tables');
+    if (!summary || !tables) return;
+    summary.innerHTML = '';
+    const pass = report.summary.passed;
+    const fail = report.summary.failed;
+    summary.innerHTML = `<span class="badge ${fail === 0 ? 'ok' : 'bad'}">Проверок пройдено: ${pass}/${report.summary.total}</span>` +
+      `<span class="badge ${fail === 0 ? 'ok' : 'bad'}">Провалено: ${fail}</span>` +
+      `<span class="badge">Длительность рендера: ${report.worstCaseMix ? report.worstCaseMix.stats.analyzedSeconds.toFixed(1) : '—'} с (худший случай)</span>`;
+
+    const statCells = (s) => `<td class="num">${s.peak.toFixed(3)}</td><td class="num">${s.peakDb.toFixed(1)}</td><td class="num">${s.rms.toFixed(4)}</td><td class="num">${s.rmsDb.toFixed(1)}</td><td class="num">${s.crestDb.toFixed(1)}</td><td class="num">${s.pctOver90.toFixed(2)}%</td><td class="num ${s.clippedSamples ? 'bad' : 'ok'}">${s.clippedSamples}</td>`;
+    const statHead = '<tr><th>Рендер</th><th>Пик</th><th>Пик, дБ</th><th>RMS</th><th>RMS, дБ</th><th>Крест, дБ</th><th>≥0.9</th><th>Клип</th></tr>';
+
+    let html = '';
+    html += '<div class="diag-section-title">Миксы и худший случай</div><div class="table-wrap"><table><thead>' + statHead + '</thead><tbody>';
+    for (const mode of ['menu', 'race']) {
+      const m = report.mixes[mode];
+      if (m) html += `<tr><td>${esc(m.label)}</td>${statCells(m.stats)}</tr>`;
+    }
+    if (report.worstCaseMix) html += `<tr><td>${esc(report.worstCaseMix.label)}</td>${statCells(report.worstCaseMix.stats)}</tr>`;
+    html += '</tbody></table></div>';
+
+    html += '<div class="diag-section-title">Склейка петли</div><div class="table-wrap"><table><thead><tr><th>Трек</th><th>Граница, с</th><th>RMS до</th><th>RMS после</th><th>Пик</th><th>Макс. пауза</th><th>Клип</th></tr></thead><tbody>';
+    for (const mode of ['menu', 'race']) {
+      const lp = report.loops[mode];
+      if (lp) html += `<tr><td>${esc(lp.label)}</td><td class="num">${lp.boundarySec}</td><td class="num">${lp.before.rms.toFixed(4)}</td><td class="num">${lp.after.rms.toFixed(4)}</td><td class="num">${lp.all.peak.toFixed(3)}</td><td class="num">${lp.maxSilentGapSec.toFixed(2)} с</td><td class="num ${lp.all.clippedSamples ? 'bad' : 'ok'}">${lp.all.clippedSamples}</td></tr>`;
+    }
+    html += '</tbody></table></div>';
+
+    html += '<div class="diag-section-title">Спектр (средний за фрагмент)</div><div class="table-wrap"><table><thead><tr><th>Микс</th><th>Центроид</th><th>Rolloff 85%</th><th>Низ 20–250</th><th>Сер. 250–2k</th><th>Верх 2–16k</th><th>Топ-пики, Гц</th></tr></thead><tbody>';
+    for (const mode of ['menu', 'race']) {
+      const sp = report.mixes[mode] && report.mixes[mode].spectrum;
+      if (!sp) continue;
+      const pct = Object.fromEntries(sp.bands.map((b) => [b.key, b.pct]));
+      html += `<tr><td>${mode === 'menu' ? 'Poet' : 'RedSector'}</td><td class="num">${sp.centroidHz} Гц</td><td class="num">${sp.rolloff85Hz} Гц</td><td class="num">${(pct.sub + pct.bass).toFixed(1)}%</td><td class="num">${(pct.lowmid + pct.mid).toFixed(1)}%</td><td class="num">${(pct.highmid + pct.high).toFixed(1)}%</td><td>${sp.topPeaks.map((p) => p.hz).join(', ')}</td></tr>`;
+    }
+    html += '</tbody></table></div>';
+
+    html += '<div class="diag-section-title">Баланс инструментов (соло, RMS дБ)</div><div class="table-wrap"><table><thead><tr><th>Шина</th><th>Трек</th><th>Пик</th><th>RMS</th><th>RMS, дБ</th><th>Крест, дБ</th></tr></thead><tbody>';
+    for (const [key, st] of Object.entries(report.stems || {})) {
+      html += `<tr><td>${esc(key)}</td><td>${st.mode === 'menu' ? 'Poet' : 'RedSector'}</td><td class="num">${st.stats.peak.toFixed(3)}</td><td class="num">${st.stats.rms.toFixed(4)}</td><td class="num">${st.stats.rmsDb.toFixed(1)}</td><td class="num">${st.stats.crestDb.toFixed(1)}</td></tr>`;
+    }
+    html += '</tbody></table></div>';
+
+    html += '<div class="diag-section-title">SFX (по одному, 2 с окно)</div><div class="table-wrap"><table><thead><tr><th>Имя</th><th>Пик</th><th>RMS, дБ</th><th>Хвост, с</th><th>Клип</th></tr></thead><tbody>';
+    for (const [name, v] of Object.entries(report.sfx || {})) {
+      if (!v.stats) { html += `<tr><td>${esc(name)}</td><td colspan="4" class="bad">${esc(v.error || 'нет данных')}</td></tr>`; continue; }
+      html += `<tr><td>${esc(name)} <span style="color:var(--dim)">${esc(SFX_RU[name] || '')}</span></td><td class="num">${v.stats.peak.toFixed(3)}</td><td class="num">${v.stats.rmsDb.toFixed(1)}</td><td class="num">${v.tailSec.toFixed(2)}</td><td class="num ${v.stats.clippedSamples ? 'bad' : 'ok'}">${v.stats.clippedSamples}</td></tr>`;
+    }
+    html += '</tbody></table></div>';
+
+    html += '<div class="diag-section-title">Проверки</div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Результат</th><th>Детали</th></tr></thead><tbody>';
+    for (const c of report.checks) {
+      html += `<tr><td>${esc(c.id)}</td><td class="${c.ok ? 'ok' : 'bad'}">${c.ok ? '✓ OK' : '✗ FAIL'}</td><td>${esc(c.detail || '')}</td></tr>`;
+    }
+    html += '</tbody></table></div>';
+    tables.innerHTML = html;
+
+    // Ссылки на скачивание
+    const dl = $('#diag-downloads');
+    if (dl) {
+      dl.innerHTML = '';
+      for (const u of downloadUrls) URL.revokeObjectURL(u);
+      downloadUrls = [];
+      if (wavs) {
+        for (const [name, w] of Object.entries(wavs)) {
+          try {
+            const bin = atob(w.base64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const blob = new Blob([bytes], { type: 'audio/wav' });
+            const url = URL.createObjectURL(blob);
+            downloadUrls.push(url);
+            const a = document.createElement('a');
+            a.className = 'dl-link';
+            a.href = url;
+            a.download = `${name}.wav`;
+            a.textContent = `WAV: ${name} (${(w.bytes / 1048576).toFixed(1)} МБ)`;
+            dl.appendChild(a);
+          } catch (err) { /* noop */ }
+        }
+        try {
+          const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          downloadUrls.push(url);
+          const a = document.createElement('a');
+          a.className = 'dl-link';
+          a.href = url;
+          a.download = 'audio-report.json';
+          a.textContent = 'JSON: отчёт';
+          dl.appendChild(a);
+        } catch (err) { /* noop */ }
+      }
+    }
+  }
+
+  async function runDiagnosticsUI() {
+    if (!debug || diagRunning) return;
+    diagRunning = true;
+    const btn = $('#btn-diag');
+    const statusEl = $('#diag-status');
+    if (btn) btn.disabled = true;
+    if (statusEl) { statusEl.className = 'status-line'; statusEl.textContent = 'Диагностика: подготовка…'; }
+    log('Диагностика: старт офлайн-рендеров…', 'info');
+    const t0 = performance.now();
+    try {
+      const result = await runDiagnostics(debug, {
+        includeWav: true,
+        onProgress: (msg, done, total) => {
+          if (statusEl) statusEl.textContent = `Диагностика: ${msg} (${Math.min(done, total)}/${total})`;
+        },
+      });
+      const dt = (performance.now() - t0) / 1000;
+      testApi.lastDiagnostics = result;
+      renderDiagnostics(result);
+      const r = result.report;
+      if (statusEl) {
+        statusEl.className = 'status-line ' + (r.summary.failed === 0 ? 'ok' : 'bad');
+        statusEl.textContent = `Готово за ${dt.toFixed(1)} с: пройдено ${r.summary.passed}/${r.summary.total} проверок, провалено ${r.summary.failed}. WAV и отчёт можно скачать ниже.`;
+      }
+      log(`Диагностика завершена за ${dt.toFixed(1)} с: ${r.summary.passed}/${r.summary.total} OK, ${r.summary.failed} FAIL`, r.summary.failed === 0 ? 'ok' : 'warn');
+      for (const c of r.checks.filter((c) => !c.ok)) log(`FAIL ${c.id}: ${c.detail}`, 'err');
+    } catch (err) {
+      if (statusEl) { statusEl.className = 'status-line bad'; statusEl.textContent = 'Ошибка диагностики: ' + (err && err.message ? err.message : err); }
+      log('Диагностика: ошибка — ' + (err && err.stack ? err.stack : err), 'err');
+    } finally {
+      diagRunning = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  // --- Старт ---
+  buildSfxButtons();
+  bindTransport();
+  requestAnimationFrame(frameLoop);
+  window.addEventListener('error', (e) => log('window.error: ' + (e.message || e.error), 'err'));
+  window.addEventListener('unhandledrejection', (e) => log('unhandledrejection: ' + (e.reason && e.reason.message ? e.reason.message : e.reason), 'err'));
+
+  (async () => {
+    try {
+      log('createAudio({ basePath: \'./assets/music/\' })…', 'info');
+      audio = await createAudio();
+      debug = audio.__debug;
+      testApi.audio = audio;
+      testApi.debug = debug;
+      testApi.apiKeys = Object.keys(audio);
+      testApi.getState = () => audio.getState();
+      testApi.runDiagnostics = (opts) => runDiagnostics(debug, opts || {});
+      testApi.audioContextType = typeof AudioContext;
+      testApi.offlineContextType = typeof OfflineAudioContext;
+      testApi.sfxNames = debug.getSfxNames();
+      testApi.songs = debug.getSongInfo();
+      const pb = debug.getPlayback();
+      $('#vol-music').value = pb.musicVolume;
+      $('#vol-music-out').textContent = Number(pb.musicVolume).toFixed(2);
+      $('#vol-sfx').value = pb.sfxVolume;
+      $('#vol-sfx-out').textContent = Number(pb.sfxVolume).toFixed(2);
+      renderSongs(testApi.songs);
+      log(`Загружены и разобраны: Poet.mid (${testApi.songs.menu.noteCount} нот, ${testApi.songs.menu.loopDuration.toFixed(3)} с, ${testApi.songs.menu.bpm.toFixed(2)} BPM) и RedSector.mid (${testApi.songs.race.noteCount} нот, ${testApi.songs.race.loopDuration.toFixed(3)} с, ${testApi.songs.race.bpm.toFixed(2)} BPM)`, 'ok');
+      log(`Публичный API (${testApi.apiKeys.length} методов): ${testApi.apiKeys.join(', ')}; внутренний __debug — неперечисляемый`, 'info');
+      log('Контекст ещё не создан (unlocked=false). Нажмите UNLOCK AUDIO или любую кнопку — unlock() выполнится из жеста.', 'info');
+      testApi.ready = true;
+      updateTransportUI();
+    } catch (err) {
+      testApi.error = String(err && err.stack ? err.stack : err);
+      log('Не удалось запустить аудио: ' + testApi.error, 'err');
+      const songs = $('#songs');
+      if (songs) songs.innerHTML = `<div class="hint" style="color:var(--bad)">Ошибка загрузки MIDI: ${esc(String(err && err.message ? err.message : err))}</div>`;
+      updateHint();
+    }
+  })();
+
+  // Автотест может дождаться window.__audioTest.ready === true или window.__audioTest.error.
+</script>
+</body>
+</html>

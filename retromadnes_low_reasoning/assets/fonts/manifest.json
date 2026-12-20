@@ -1,0 +1,98 @@
+{
+  "Oswald-cyrillic-400": {
+    "family": "Oswald",
+    "subset": "cyrillic",
+    "weight": "400",
+    "file": "Oswald-cyrillic-400.woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlSHYjedg.woff2",
+    "bytes": 11748
+  },
+  "Oswald-latin-400": {
+    "family": "Oswald",
+    "subset": "latin",
+    "weight": "400",
+    "file": "Oswald-latin-400.woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlWHYg.woff2",
+    "bytes": 21472
+  },
+  "Oswald-cyrillic-500": {
+    "family": "Oswald",
+    "subset": "cyrillic",
+    "weight": "500",
+    "file": "Oswald-cyrillic-500.woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlSHYjedg.woff2",
+    "bytes": 11748
+  },
+  "Oswald-latin-500": {
+    "family": "Oswald",
+    "subset": "latin",
+    "weight": "500",
+    "file": "Oswald-latin-500.woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlWHYg.woff2",
+    "bytes": 21472
+  },
+  "Oswald-cyrillic-600": {
+    "family": "Oswald",
+    "subset": "cyrillic",
+    "weight": "600",
+    "file": "Oswald-cyrillic-600.woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlSHYjedg.woff2",
+    "bytes": 11748
+  },
+  "Oswald-latin-600": {
+    "family": "Oswald",
+    "subset": "latin",
+    "weight": "600",
+    "file": "Oswald-latin-600.woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlWHYg.woff2",
+    "bytes": 21472
+  },
+  "Oswald-cyrillic-700": {
+    "family": "Oswald",
+    "subset": "cyrillic",
+    "weight": "700",
+    "file": "Oswald-cyrillic-700.woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlSHYjedg.woff2",
+    "bytes": 11748
+  },
+  "Oswald-latin-700": {
+    "family": "Oswald",
+    "subset": "latin",
+    "weight": "700",
+    "file": "Oswald-latin-700.woff2",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3IWkUHHAIjg75cFRf3bXL8LICs1_Fv40pKlN4NNSeSASz7FmlWHYg.woff2",
+    "bytes": 21472
+  },
+  "Play-cyrillic-400": {
+    "family": "Play",
+    "subset": "cyrillic",
+    "weight": "400",
+    "file": "Play-cyrillic-400.woff2",
+    "url": "https://fonts.gstatic.com/s/play/v21/6aez4K2oVqwIvtE2H68T.woff2",
+    "bytes": 9572
+  },
+  "Play-latin-400": {
+    "family": "Play",
+    "subset": "latin",
+    "weight": "400",
+    "file": "Play-latin-400.woff2",
+    "url": "https://fonts.gstatic.com/s/play/v21/6aez4K2oVqwIvtU2Hw.woff2",
+    "bytes": 18128
+  },
+  "Play-cyrillic-700": {
+    "family": "Play",
+    "subset": "cyrillic",
+    "weight": "700",
+    "file": "Play-cyrillic-700.woff2",
+    "url": "https://fonts.gstatic.com/s/play/v21/6ae84K2oVqwItm4TCpQy2knT.woff2",
+    "bytes": 9480
+  },
+  "Play-latin-700": {
+    "family": "Play",
+    "subset": "latin",
+    "weight": "700",
+    "file": "Play-latin-700.woff2",
+    "url": "https://fonts.gstatic.com/s/play/v21/6ae84K2oVqwItm4TCpAy2g.woff2",
+    "bytes": 18156
+  }
+}

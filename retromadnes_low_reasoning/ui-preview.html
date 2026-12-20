@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Retro Madness — превью меню</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Шрифты — те же файлы, что и в игре (styles.css подключает их для main.js). */
+    @font-face {
+      font-family: 'Russo One';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./assets/fonts/RussoOne-cyrillic-400.woff2') format('woff2');
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Russo One';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./assets/fonts/RussoOne-latin-400.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Oswald';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('./assets/fonts/Oswald-cyrillic-400.woff2') format('woff2');
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Oswald';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('./assets/fonts/Oswald-latin-400.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Play';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./assets/fonts/Play-cyrillic-400.woff2') format('woff2');
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Play';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./assets/fonts/Play-latin-400.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Play';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./assets/fonts/Play-cyrillic-700.woff2') format('woff2');
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: 'Play';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./assets/fonts/Play-latin-700.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      color-scheme: dark;
+      --bg: #0b070c;
+      --ink: #160f17;
+      --gold: #ffc137;
+      --gold-hot: #ffd765;
+      --cream: #ffe5bc;
+      --red: #ff5931;
+      --muted: #b98f6a;
+      --line: #3a2228;
+      --font-display: 'Russo One', 'Arial Black', Impact, sans-serif;
+      --font-ui: 'Oswald', 'Arial Narrow', Arial, sans-serif;
+      --font-body: 'Play', 'Segoe UI', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(110% 90% at 50% 38%, #24111b 0%, #0e080e 62%, #060407 100%);
+      color: var(--cream);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    #app {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px 14px;
+    }
+    #topbar {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      flex: none;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #ffe58a, #ffc137 48%, #c47419);
+      color: #2b110b;
+      font-size: 11px;
+      box-shadow: 0 0 0 1px #5c341b, 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    .top-hint { flex: 1; text-align: center; font-size: 11px; color: #9d7a5e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #log {
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--gold-hot);
+      background: rgba(13, 8, 12, 0.8);
+      border: 1px solid #3d2529;
+      border-radius: 4px;
+      padding: 4px 9px;
+      max-width: 340px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-transform: none;
+      flex: none;
+    }
+    #log.empty { color: #7c6048; }
+    #stagewrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #stage {
+      position: relative;
+      width: min(100%, calc((100vh - 178px) * 426 / 240));
+      aspect-ratio: 426 / 240;
+      max-height: 100%;
+      background: #0e080e;
+      border-radius: 7px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px #3c2228, 0 20px 70px rgba(0, 0, 0, 0.75), 0 0 100px rgba(120, 36, 24, 0.16);
+      touch-action: none;
+    }
+    #stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #scene { z-index: 1; }
+    #ui { z-index: 2; cursor: default; touch-action: none; outline: none; }
+    #toolbar {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      flex: none;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+    }
+    #screens { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+    #screens button {
+      appearance: none;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      border-radius: 4px;
+      border: 1px solid #4a2a2d;
+      background: linear-gradient(180deg, #2a181d, #1a1014);
+      color: #e9c7a4;
+      cursor: pointer;
+      transition: color 0.12s, border-color 0.12s, background 0.12s, box-shadow 0.12s;
+    }
+    #screens button:hover { color: var(--gold-hot); border-color: #8a5a34; }
+    #screens button.active {
+      color: #2b110b;
+      border-color: #ffd98a;
+      background: linear-gradient(180deg, #ffe58a, #ffc137 52%, #cf781d);
+      box-shadow: 0 0 14px rgba(255, 180, 60, 0.35);
+    }
+    #variants { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-content: center; color: #b99879; }
+    #variants label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    #variants input { accent-color: #ffc137; width: 13px; height: 13px; margin: 0; cursor: pointer; }
+    #variants button {
+      appearance: none;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid #7a3a2b;
+      background: rgba(74, 26, 20, 0.7);
+      color: #ffd9b0;
+      cursor: pointer;
+    }
+    #variants button:hover { background: rgba(120, 40, 26, 0.9); color: #fff3dc; }
+
+    /* Режим для скриншотов: только сцена 426:240, как в игре. */
+    body.bare #topbar,
+    body.bare #toolbar { display: none; }
+    body.bare #app { padding: 0; gap: 0; display: grid; place-items: center; }
+    body.bare #stagewrap { width: 100vw; height: 100vh; display: grid; place-items: center; }
+    body.bare #stage {
+      width: min(100vw, 177.5vh);
+      height: auto;
+      max-height: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand"><span class="brand-mark">RM</span><span>UI-превью меню</span></div>
+      <div class="top-hint">клик и наведение — как в игре · 1–8 — экраны · ← ↑ ↓ → / Enter / Esc</div>
+      <div id="log" class="empty">intent: —</div>
+    </header>
+    <div id="stagewrap">
+      <div id="stage">
+        <canvas id="scene" width="426" height="240" aria-hidden="true"></canvas>
+        <canvas id="ui" width="426" height="240" aria-label="Превью экранов меню Retro Madness" tabindex="0"></canvas>
+      </div>
+    </div>
+    <footer id="toolbar">
+      <div id="screens" role="group" aria-label="Экраны"></div>
+      <div id="variants">
+        <label><input type="checkbox" id="t-empty"> Пустые рекорды</label>
+        <label><input type="checkbox" id="t-record" checked> Новый рекорд</label>
+        <label><input type="checkbox" id="t-confirm"> Подтверждение сброса</label>
+        <label><input type="checkbox" id="t-flash"> Ошибка покупки</label>
+        <button type="button" id="btn-reset">СБРОСИТЬ ПРОФИЛЬ</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { CARS, WEAPONS, MENU_ITEMS, SETTINGS_ROWS, RULES, formatCash, clamp, wrap } from './src/data.js';
+    import { createMenus } from './src/ui/menus.js';
+
+    const W = 426;
+    const H = 240;
+    const SCREENS = ['home', 'garage', 'shop', 'records', 'settings', 'help', 'pause', 'result'];
+    const SCREEN_LABELS = [
+      ['home', 'ГЛАВНАЯ'],
+      ['garage', 'ГАРАЖ'],
+      ['shop', 'ОРУЖЕЙНАЯ'],
+      ['records', 'РЕЗУЛЬТАТЫ'],
+      ['settings', 'НАСТРОЙКИ'],
+      ['help', 'УПРАВЛЕНИЕ'],
+      ['pause', 'ПАУЗА'],
+      ['result', 'ФИНИШ'],
+    ];
+    const q = new URLSearchParams(location.search);
+    const BARE = q.get('bare') === '1';
+    if (BARE) document.body.classList.add('bare');
+
+    const $ = (id) => document.getElementById(id);
+    const stage = $('stage');
+    const sceneCanvas = $('scene');
+    const uiCanvas = $('ui');
+    const sceneCtx = sceneCanvas.getContext('2d');
+    const uiCtx = uiCanvas.getContext('2d');
+    const logEl = $('log');
+
+    // -----------------------------------------------------------------------------
+    // Моковые данные
+    // -----------------------------------------------------------------------------
+    const PROFILE_BASE = {
+      cash: 500,
+      points: 1250,
+      ownedWeapons: [0, 1],
+      selectedWeapon: 1,
+      selectedCar: 0,
+      records: [
+        { carKey: 'havoc', carName: 'HAVOC', carRu: 'ХОТ-РОД', place: 1, time: 139.82, kills: 4, score: 2440, earned: 950, date: '2026-12-18T20:10:00.000Z' },
+        { carKey: 'raider', carName: 'RAIDER', carRu: 'РАЗРУШИТЕЛЬ', place: 1, time: 142.37, kills: 3, score: 2090, earned: 850, date: '2026-12-19T21:04:00.000Z' },
+        { carKey: 'wolf', carName: 'WOLF', carRu: 'ПЕРЕХВАТЧИК', place: 2, time: 145.91, kills: 2, score: 1580, earned: 620, date: '2026-12-19T21:22:00.000Z' },
+        { carKey: 'titan', carName: 'TITAN', carRu: 'ТЯГАЧ', place: 3, time: 151.24, kills: 1, score: 1120, earned: 390, date: '2026-12-20T18:40:00.000Z' },
+      ],
+      musicVolume: 0.68,
+      sfxVolume: 0.82,
+      crt: true,
+      shake: true,
+    };
+
+    const profile = structuredClone(PROFILE_BASE);
+
+    // ?records=8 — проверка полной таблицы рекордов (8 строк).
+    if (q.get('records') === '8') {
+      const extra = [
+        { carKey: 'raider', carName: 'RAIDER', place: 2, time: 147.02, kills: 2, score: 980, earned: 540 },
+        { carKey: 'riff', carName: 'RIFF', place: 3, time: 149.58, kills: 2, score: 890, earned: 440 },
+        { carKey: 'ember', carName: 'EMBER', place: 2, time: 143.16, kills: 1, score: 840, earned: 560 },
+        { carKey: 'ranger', carName: 'RANGER', place: 4, time: 154.77, kills: 1, score: 730, earned: 280 },
+        { carKey: 'havoc', carName: 'HAVOC', place: 3, time: 146.40, kills: 0, score: 640, earned: 420 },
+        { carKey: 'wolf', carName: 'WOLF', place: 4, time: 152.11, kills: 0, score: 520, earned: 260 },
+      ];
+      profile.records = [...profile.records, ...extra]
+        .sort((a, b) => b.score - a.score || a.time - b.time)
+        .slice(0, 8);
+    }
+
+    const state = {
+      screen: SCREENS.includes(q.get('screen')) ? q.get('screen') : 'home',
+      menuIndex: 0,
+      garageIndex: 0,
+      shopIndex: 2, // по умолчанию «РАКЕТА» — видно цену и кнопку «КУПИТЬ»
+      settingsIndex: 0,
+      pauseIndex: 0,
+      resultIndex: 0,
+      place: 1,
+      newRecord: true,
+      emptyRecords: false,
+      resetConfirm: false,
+      flash: null,
+      flashError: false,
+    };
+
+    const intParam = (name, min, max) => {
+      const raw = q.get(name);
+      if (raw == null || raw === '') return null;
+      const n = Number(raw);
+      return Number.isFinite(n) ? clamp(Math.round(n), min, max) : null;
+    };
+    if (intParam('menu', 0, MENU_ITEMS.length - 1) != null) state.menuIndex = intParam('menu', 0, MENU_ITEMS.length - 1);
+    if (intParam('weapon', 0, WEAPONS.length - 1) != null) state.shopIndex = intParam('weapon', 0, WEAPONS.length - 1);
+    if (intParam('car', 0, CARS.length - 1) != null) state.garageIndex = intParam('car', 0, CARS.length - 1);
+    if (intParam('settings', 0, SETTINGS_ROWS.length - 1) != null) state.settingsIndex = intParam('settings', 0, SETTINGS_ROWS.length - 1);
+    if (intParam('pause', 0, 2) != null) state.pauseIndex = intParam('pause', 0, 2);
+    if (intParam('result', 0, 1) != null) state.resultIndex = intParam('result', 0, 1);
+    if (intParam('place', 1, RULES.racers) != null) state.place = intParam('place', 1, RULES.racers);
+    if (q.get('empty') === '1') state.emptyRecords = true;
+    if (q.get('newRecord') === '0' || q.get('norecord') === '1') state.newRecord = false;
+    if (q.get('confirm') === '1') state.resetConfirm = true;
+
+    const flashParam = q.get('flash');
+    if (flashParam) {
+      const tone = flashParam === 'success' || flashParam === 'info' ? flashParam : 'error';
+      let text = tone === 'success' ? 'УСТАНОВЛЕНО' : tone === 'info' ? 'СОХРАНЕНО' : 'НЕ ХВАТАЕТ $450';
+      if (tone === 'error' && state.screen === 'shop') {
+        const shortfall = Math.max(0, WEAPONS[state.shopIndex].price - profile.cash);
+        if (shortfall > 0) text = `НЕ ХВАТАЕТ ${formatCash(shortfall)}`;
+      }
+      state.flash = { text, tone, until: Infinity };
+      state.flashError = tone === 'error';
+    }
+
+    function resetProfileData() {
+      profile.cash = RULES.startingCash;
+      profile.points = 0;
+      profile.ownedWeapons = [0];
+      profile.selectedWeapon = 0;
+      profile.selectedCar = 0;
+      profile.records = [];
+      // звук/экран не сбрасываются — как в src/profile.js resetProgress
+      state.emptyRecords = false;
+    }
+
+    function buildResult() {
+      const place = clamp(Math.round(Number(state.place) || 1), 1, RULES.racers);
+      const kills = Math.max(0, 4 - place);
+      const playerTime = 142.37 + (place - 1) * 4.4;
+      const names = [
+        { key: 'raider', name: 'RAIDER' },
+        { key: 'wolf', name: 'WOLF' },
+        { key: 'ranger', name: 'RANGER' },
+        { key: 'ember', name: 'EMBER' },
+      ];
+      const player = names[0];
+      const others = names.slice(1);
+      const order = [];
+      for (let p = 1; p <= RULES.racers; p++) order.push(p === place ? player : others.shift());
+      const standings = order.map((o, i) => {
+        const isPlayer = o.key === player.key;
+        let finishTime;
+        if (isPlayer) finishTime = 0; // UI подставит result.time
+        else if (i + 1 < place) finishTime = playerTime - (place - (i + 1)) * 2.1;
+        else finishTime = playerTime + (i + 1 - place) * 2.3;
+        const stKills = isPlayer ? kills : Math.max(0, 3 - i);
+        return {
+          carKey: o.key,
+          name: o.name,
+          ru: '',
+          place: i + 1,
+          finishTime,
+          kills: stKills,
+          // Как в движке: боевые очки + очки за место.
+          points: RULES.placePoints[i] + stKills * RULES.killPoints,
+          isPlayer,
+          progress: 1,
+        };
+      });
+      const points = RULES.placePoints[place - 1] + kills * RULES.killPoints;
+      const earned = RULES.placeCash[place - 1] + kills * RULES.killCash;
+      return {
+        place,
+        time: playerTime,
+        earned,
+        points,
+        kills,
+        score: points + 140,
+        newRecord: !!state.newRecord,
+        standings,
+      };
+    }
+
+    function buildView(now) {
+      const view = {
+        screen: state.screen,
+        profile: { ...profile, records: state.emptyRecords ? [] : profile.records },
+        menuIndex: state.menuIndex,
+        garageIndex: state.garageIndex,
+        shopIndex: state.shopIndex,
+        settingsIndex: state.settingsIndex,
+        pauseIndex: state.pauseIndex,
+        resultIndex: state.resultIndex,
+        result: null,
+        resetConfirm: state.screen === 'settings' ? state.resetConfirm : false,
+        flash: state.flash,
+        now,
+      };
+      if (state.screen === 'result') {
+        const result = buildResult();
+        view.result = result;
+        // В игре main.js уже начислил награду к моменту показа результата.
+        view.profile = { ...view.profile, cash: profile.cash + result.earned, points: profile.points + result.points };
+      }
+      return view;
+    }
+
+    // -----------------------------------------------------------------------------
+    // Загрузка шрифтов и арта
+    // -----------------------------------------------------------------------------
+    const UI_FILES = {
+      bg00: './assets/ui/bg00.jpg',
+      bg01: './assets/ui/bg01.jpg',
+      bg10: './assets/ui/bg10.jpg',
+      bg11: './assets/ui/bg11.jpg',
+      logo: './assets/ui/logo.png',
+      plate: './assets/ui/plate.png',
+      plate_active: './assets/ui/plate_active.png',
+    };
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Не удалось загрузить ' + src));
+        img.src = src;
+      });
+    }
+
+    async function loadFonts() {
+      if (!document.fonts) return;
+      const probes = [
+        ['400 16px "Russo One"', 'ПРОМЗОНА RAIDER 0123456789 $'],
+        ['500 16px "Oswald"', 'ПРОМЗОНА RAIDER 0123456789 $'],
+        ['600 16px "Oswald"', 'ПРОМЗОНА RAIDER 0123456789 $'],
+        ['700 16px "Oswald"', 'ПРОМЗОНА RAIDER 0123456789 $'],
+        ['400 16px "Play"', 'ПРОМЗОНА RAIDER 0123456789 $'],
+        ['700 16px "Play"', 'ПРОМЗОНА RAIDER 0123456789 $'],
+      ];
+      await Promise.all(probes.map(([font, text]) => document.fonts.load(font, text).catch(() => null)));
+      try { await document.fonts.ready; } catch { /* ignore */ }
+    }
+
+    let menus = null;
+
+    // -----------------------------------------------------------------------------
+    // Заглушки 3D-сцены для garage/pause (только превью; в игре здесь WebGL)
+    // -----------------------------------------------------------------------------
+    function drawMockBarrel(c, x, y, w, h, color) {
+      const g = c.createLinearGradient(x, 0, x + w, 0);
+      g.addColorStop(0, '#3a1610');
+      g.addColorStop(0.3, color);
+      g.addColorStop(0.6, '#e06a35');
+      g.addColorStop(1, '#4a1a12');
+      c.fillStyle = g;
+      c.beginPath();
+      c.roundRect(x, y, w, h, 3);
+      c.fill();
+      c.fillStyle = '#1c0e0e';
+      c.fillRect(x, y + 8, w, 2.5);
+      c.fillRect(x, y + h - 12, w, 2.5);
+      c.fillStyle = 'rgba(255,215,150,0.22)';
+      c.fillRect(x + 4, y + 2, 3, h - 6);
+      c.fillStyle = '#ffd45e';
+      c.beginPath();
+      c.moveTo(x + w * 0.5, y + h * 0.36);
+      c.quadraticCurveTo(x + w * 0.84, y + h * 0.56, x + w * 0.5, y + h * 0.74);
+      c.quadraticCurveTo(x + w * 0.16, y + h * 0.56, x + w * 0.5, y + h * 0.36);
+      c.fill();
+      c.fillStyle = '#ff8a3a';
+      c.beginPath();
+      c.moveTo(x + w * 0.5, y + h * 0.48);
+      c.quadraticCurveTo(x + w * 0.68, y + h * 0.6, x + w * 0.5, y + h * 0.69);
+      c.quadraticCurveTo(x + w * 0.32, y + h * 0.6, x + w * 0.5, y + h * 0.48);
+      c.fill();
+    }
+
+    function drawMockCar(c, cx, baseY, s) {
+      c.save();
+      c.translate(cx, baseY);
+      c.scale(s, s);
+      // колёса
+      for (const sx of [-84, 84]) {
+        c.fillStyle = '#120b0d';
+        c.beginPath();
+        c.ellipse(sx, 1, 17, 9, 0, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#3a2a28';
+        c.beginPath();
+        c.ellipse(sx, 0, 10, 5.5, 0, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#c9a05e';
+        c.beginPath();
+        c.ellipse(sx, 0, 4, 2.4, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+      // кузов
+      let g = c.createLinearGradient(0, -70, 0, 4);
+      g.addColorStop(0, '#8b5a3a');
+      g.addColorStop(0.35, '#5c3226');
+      g.addColorStop(0.75, '#321a1b');
+      g.addColorStop(1, '#1a0f12');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(-96, -34);
+      c.lineTo(-102, -14);
+      c.lineTo(-94, -3);
+      c.lineTo(-60, 2);
+      c.lineTo(60, 2);
+      c.lineTo(94, -3);
+      c.lineTo(102, -14);
+      c.lineTo(96, -36);
+      c.lineTo(76, -46);
+      c.lineTo(-76, -46);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = '#140b0d';
+      c.lineWidth = 2;
+      c.stroke();
+      // капот с пламенем
+      c.save();
+      c.beginPath();
+      c.moveTo(-84, -46);
+      c.lineTo(-88, -34);
+      c.lineTo(-64, -28);
+      c.lineTo(64, -28);
+      c.lineTo(88, -34);
+      c.lineTo(84, -46);
+      c.closePath();
+      c.clip();
+      c.fillStyle = '#7a2a1d';
+      c.fillRect(-90, -48, 180, 22);
+      c.fillStyle = '#ff8a2e';
+      c.beginPath();
+      c.moveTo(-60, -29);
+      c.quadraticCurveTo(-40, -44, -22, -36);
+      c.quadraticCurveTo(-6, -46, 12, -35);
+      c.quadraticCurveTo(34, -46, 58, -29);
+      c.closePath();
+      c.fill();
+      c.fillStyle = '#ffd45e';
+      c.beginPath();
+      c.moveTo(-36, -29);
+      c.quadraticCurveTo(-28, -38, -16, -34);
+      c.quadraticCurveTo(-4, -40, 10, -32);
+      c.quadraticCurveTo(24, -38, 34, -29);
+      c.closePath();
+      c.fill();
+      c.restore();
+      // кабина
+      g = c.createLinearGradient(0, -96, 0, -46);
+      g.addColorStop(0, '#b07a48');
+      g.addColorStop(0.5, '#5b3527');
+      g.addColorStop(1, '#2a1618');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(-56, -46);
+      c.lineTo(-44, -86);
+      c.quadraticCurveTo(-40, -94, -28, -94);
+      c.lineTo(28, -94);
+      c.quadraticCurveTo(40, -94, 44, -86);
+      c.lineTo(56, -46);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = '#140b0d';
+      c.lineWidth = 2;
+      c.stroke();
+      // стекло
+      g = c.createLinearGradient(0, -90, 0, -52);
+      g.addColorStop(0, '#2b2a3a');
+      g.addColorStop(0.45, '#3b4a55');
+      g.addColorStop(0.55, '#6a5a4a');
+      g.addColorStop(1, '#1c171d');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(-39, -84);
+      c.lineTo(39, -84);
+      c.lineTo(48, -52);
+      c.lineTo(-48, -52);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = '#140b0d';
+      c.lineWidth = 3;
+      c.stroke();
+      c.strokeStyle = 'rgba(255,220,170,0.35)';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(-28, -80);
+      c.lineTo(-34, -60);
+      c.stroke();
+      c.strokeStyle = 'rgba(255,220,170,0.2)';
+      c.beginPath();
+      c.moveTo(-16, -80);
+      c.lineTo(-22, -58);
+      c.stroke();
+      // стойка
+      c.fillStyle = '#1c1114';
+      c.fillRect(-6, -86, 12, 36);
+      // крыша и люстра
+      c.fillStyle = '#2a181a';
+      c.fillRect(-32, -100, 64, 8);
+      c.fillStyle = '#ffd45e';
+      for (const lx of [-22, -8, 6, 20]) {
+        c.fillRect(lx, -103, 8, 4);
+        c.fillStyle = 'rgba(255,210,120,0.16)';
+        c.fillRect(lx - 4, -108, 16, 12);
+        c.fillStyle = '#ffd45e';
+      }
+      // бампер и решётка
+      c.fillStyle = '#241619';
+      c.fillRect(-72, -28, 144, 22);
+      c.fillStyle = '#0f0a0c';
+      for (let i = 0; i < 9; i++) c.fillRect(-58 + i * 13, -25, 6, 15);
+      c.fillStyle = '#4a3430';
+      c.fillRect(-76, -9, 152, 7);
+      // шипы
+      c.fillStyle = '#d8c8b0';
+      c.strokeStyle = '#160d10';
+      c.lineWidth = 1;
+      for (const sx of [-68, -52, -36, 36, 52, 68]) {
+        c.beginPath();
+        c.moveTo(sx - 5, 3);
+        c.lineTo(sx, 15);
+        c.lineTo(sx + 5, 3);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+      // фары
+      for (const sx of [-64, 64]) {
+        const lg = c.createRadialGradient(sx, -19, 2, sx, -19, 50);
+        lg.addColorStop(0, 'rgba(255, 225, 150, 0.42)');
+        lg.addColorStop(1, 'rgba(255, 200, 100, 0)');
+        c.fillStyle = lg;
+        c.fillRect(sx - 50, -69, 100, 100);
+        c.fillStyle = '#fff1c0';
+        c.beginPath();
+        c.ellipse(sx, -19, 11, 7, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+      // зеркала
+      c.fillStyle = '#2a181a';
+      c.fillRect(-66, -66, 10, 14);
+      c.fillRect(56, -66, 10, 14);
+      // блик
+      c.strokeStyle = 'rgba(255,225,180,0.32)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(-52, -88);
+      c.lineTo(-30, -97);
+      c.lineTo(28, -97);
+      c.stroke();
+      // номер
+      c.fillStyle = '#e8d6b0';
+      c.fillRect(-14, -13, 28, 9);
+      c.fillStyle = '#2a1418';
+      c.fillRect(-12, -11, 24, 5);
+      c.restore();
+    }
+
+    function drawMockGarage(c, now) {
+      const t = now * 0.001;
+      let g = c.createLinearGradient(0, 0, 0, 240);
+      g.addColorStop(0, '#2a121a');
+      g.addColorStop(0.42, '#4a211b');
+      g.addColorStop(0.75, '#1e1014');
+      g.addColorStop(1, '#0d080b');
+      c.fillStyle = g;
+      c.fillRect(0, 0, 426, 240);
+
+      // ворота
+      g = c.createLinearGradient(0, 16, 0, 130);
+      g.addColorStop(0, '#2e161b');
+      g.addColorStop(1, '#1a0d12');
+      c.fillStyle = g;
+      c.fillRect(62, 16, 302, 114);
+      for (let y = 24; y < 128; y += 9) {
+        c.fillStyle = 'rgba(0,0,0,0.3)';
+        c.fillRect(70, y, 286, 2);
+        c.fillStyle = 'rgba(255,170,110,0.055)';
+        c.fillRect(70, y + 2, 286, 1);
+      }
+      c.fillStyle = '#160c10';
+      c.fillRect(56, 12, 10, 122);
+      c.fillRect(360, 12, 10, 122);
+      c.fillRect(56, 10, 314, 9);
+
+      // светильники
+      const flick = 0.86 + 0.14 * Math.sin(t * 7.3) * Math.sin(t * 2.1);
+      for (const [lx, ly, r] of [
+        [213, 30, 48],
+        [104, 44, 34],
+        [324, 44, 34],
+      ]) {
+        const lg = c.createRadialGradient(lx, ly, 2, lx, ly, r);
+        lg.addColorStop(0, `rgba(255, 205, 120, ${0.5 * flick})`);
+        lg.addColorStop(0.45, 'rgba(255, 140, 60, 0.16)');
+        lg.addColorStop(1, 'rgba(255, 120, 40, 0)');
+        c.fillStyle = lg;
+        c.fillRect(lx - r, ly - r, r * 2, r * 2);
+      }
+      c.fillStyle = '#ffe6b0';
+      c.fillRect(202, 24, 22, 5);
+      c.fillStyle = 'rgba(255,210,130,0.55)';
+      c.fillRect(196, 22, 34, 3);
+      c.fillRect(96, 40, 16, 4);
+      c.fillRect(316, 40, 16, 4);
+
+      // баннер справа
+      c.save();
+      c.translate(384, 34);
+      c.rotate(-0.03);
+      c.fillStyle = '#8a2118';
+      c.fillRect(-18, 0, 36, 80);
+      c.fillStyle = '#ffcf5a';
+      c.fillRect(-18, 0, 36, 2.5);
+      c.fillStyle = '#ffc137';
+      c.beginPath();
+      c.moveTo(0, 10);
+      c.lineTo(12, 30);
+      c.lineTo(4, 32);
+      c.lineTo(10, 54);
+      c.lineTo(-10, 26);
+      c.lineTo(-2, 24);
+      c.closePath();
+      c.fill();
+      c.fillStyle = '#f3ddc0';
+      c.beginPath();
+      c.arc(0, 66, 8, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#8a2118';
+      c.beginPath();
+      c.arc(-3, 64, 2, 0, Math.PI * 2);
+      c.arc(3, 64, 2, 0, Math.PI * 2);
+      c.fill();
+      c.fillRect(-3, 69, 6, 2);
+      c.restore();
+
+      // левая стена
+      c.fillStyle = '#241317';
+      c.fillRect(0, 28, 56, 104);
+      c.fillStyle = 'rgba(255,150,90,0.07)';
+      for (let i = 0; i < 6; i++) c.fillRect(i * 10, 28, 4, 104);
+
+      // пол
+      g = c.createLinearGradient(0, 128, 0, 240);
+      g.addColorStop(0, '#3a1e1b');
+      g.addColorStop(0.4, '#2a1617');
+      g.addColorStop(1, '#100a0d');
+      c.fillStyle = g;
+      c.fillRect(0, 128, 426, 112);
+      c.save();
+      c.strokeStyle = 'rgba(255,170,110,0.11)';
+      c.lineWidth = 1;
+      for (let i = -6; i <= 6; i++) {
+        c.beginPath();
+        c.moveTo(213 + i * 22, 128);
+        c.lineTo(213 + i * 84, 240);
+        c.stroke();
+      }
+      for (const y of [140, 156, 178, 206, 240]) {
+        c.beginPath();
+        c.moveTo(0, y);
+        c.lineTo(426, y);
+        c.stroke();
+      }
+      c.restore();
+
+      // разметка у ворот
+      c.save();
+      c.beginPath();
+      c.rect(58, 128, 310, 9);
+      c.clip();
+      c.fillStyle = 'rgba(18,10,12,0.82)';
+      c.fillRect(58, 128, 310, 9);
+      for (let i = -10; i < 320; i += 22) {
+        c.fillStyle = 'rgba(255,193,55,0.55)';
+        c.beginPath();
+        c.moveTo(58 + i, 137);
+        c.lineTo(58 + i + 9, 128);
+        c.lineTo(58 + i + 19, 128);
+        c.lineTo(58 + i + 10, 137);
+        c.closePath();
+        c.fill();
+      }
+      c.restore();
+
+      // бочки и ящик
+      drawMockBarrel(c, 34, 122, 30, 52, '#b9471f');
+      drawMockBarrel(c, 66, 132, 26, 44, '#8f2a1a');
+      c.fillStyle = '#3b231c';
+      c.fillRect(366, 124, 46, 40);
+      c.strokeStyle = '#1a0f11';
+      c.lineWidth = 2;
+      c.strokeRect(366, 124, 46, 40);
+      c.fillStyle = 'rgba(255,170,90,0.16)';
+      c.fillRect(368, 126, 42, 4);
+
+      // тень и машина
+      c.fillStyle = 'rgba(0,0,0,0.6)';
+      c.beginPath();
+      c.ellipse(213, 162, 112, 17, 0, 0, Math.PI * 2);
+      c.fill();
+      drawMockCar(c, 213, 158, 1);
+
+      // дымка и виньетка
+      const v = c.createRadialGradient(213, 116, 90, 213, 116, 300);
+      v.addColorStop(0, 'rgba(0,0,0,0)');
+      v.addColorStop(1, 'rgba(6,3,6,0.72)');
+      c.fillStyle = v;
+      c.fillRect(0, 0, 426, 240);
+    }
+
+    function drawMockRace(c, now) {
+      const t = now * 0.001;
+      let g = c.createLinearGradient(0, 0, 0, 150);
+      g.addColorStop(0, '#2e1430');
+      g.addColorStop(0.45, '#6b2632');
+      g.addColorStop(0.78, '#c2562e');
+      g.addColorStop(1, '#f08a3e');
+      c.fillStyle = g;
+      c.fillRect(0, 0, 426, 240);
+
+      const rg = c.createRadialGradient(213, 128, 4, 213, 128, 130);
+      rg.addColorStop(0, 'rgba(255, 190, 100, 0.7)');
+      rg.addColorStop(0.4, 'rgba(255, 120, 60, 0.28)');
+      rg.addColorStop(1, 'rgba(255, 100, 50, 0)');
+      c.fillStyle = rg;
+      c.fillRect(40, 0, 346, 170);
+
+      // силуэты промзоны
+      c.fillStyle = '#2a1220';
+      const skyline = [
+        [0, 110, 34, 44], [28, 92, 22, 62], [48, 104, 30, 50], [74, 84, 38, 70], [108, 100, 24, 54],
+        [126, 90, 18, 64], [140, 108, 44, 46], [176, 96, 26, 58], [196, 88, 20, 66], [212, 106, 38, 48],
+        [244, 94, 28, 60], [268, 82, 34, 72], [298, 104, 26, 50], [320, 92, 30, 62], [346, 108, 34, 46],
+        [376, 90, 22, 64], [394, 102, 32, 52],
+      ];
+      for (const [x, y, w, h] of skyline) c.fillRect(x, y, w, h);
+      c.fillStyle = '#22101c';
+      c.fillRect(82, 54, 8, 32);
+      c.fillRect(276, 46, 9, 38);
+      c.fillRect(360, 62, 7, 30);
+      for (const [sx, sy] of [[86, 48], [280, 40], [363, 56]]) {
+        for (let i = 0; i < 5; i++) {
+          const a = 0.18 - i * 0.03;
+          c.fillStyle = `rgba(70, 40, 60, ${a})`;
+          c.beginPath();
+          c.arc(sx + i * 7 + Math.sin(t * 0.5 + i) * 3, sy - i * 8, 7 + i * 3, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      // дорога
+      g = c.createLinearGradient(0, 122, 0, 240);
+      g.addColorStop(0, '#4a2a2c');
+      g.addColorStop(0.5, '#2c1b20');
+      g.addColorStop(1, '#120c0f');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(196, 122);
+      c.lineTo(230, 122);
+      c.lineTo(430, 240);
+      c.lineTo(-4, 240);
+      c.closePath();
+      c.fill();
+      c.fillStyle = '#1a1014';
+      c.beginPath();
+      c.moveTo(190, 122);
+      c.lineTo(196, 122);
+      c.lineTo(-4, 240);
+      c.lineTo(-40, 240);
+      c.closePath();
+      c.fill();
+      c.beginPath();
+      c.moveTo(230, 122);
+      c.lineTo(236, 122);
+      c.lineTo(470, 240);
+      c.lineTo(430, 240);
+      c.closePath();
+      c.fill();
+      c.save();
+      c.beginPath();
+      c.moveTo(196, 122);
+      c.lineTo(230, 122);
+      c.lineTo(430, 240);
+      c.lineTo(-4, 240);
+      c.closePath();
+      c.clip();
+      c.strokeStyle = 'rgba(255, 200, 120, 0.24)';
+      c.lineWidth = 2;
+      c.setLineDash([14, 22]);
+      c.lineDashOffset = -((t * 90) % 36);
+      c.beginPath();
+      c.moveTo(213, 122);
+      c.lineTo(213, 240);
+      c.stroke();
+      c.setLineDash([]);
+      c.fillStyle = 'rgba(255, 150, 80, 0.08)';
+      c.fillRect(180, 130, 66, 100);
+      c.restore();
+
+      // столбы
+      for (let i = 0; i < 6; i++) {
+        const f = i / 6;
+        const y = 126 + f * f * 110;
+        const xL = 190 - f * 170;
+        const xR = 236 + f * 170;
+        c.fillStyle = '#120b0e';
+        c.fillRect(xL - 2, y - 14, 4, 22);
+        c.fillRect(xR - 2, y - 14, 4, 22);
+        c.fillStyle = 'rgba(255, 170, 90, 0.28)';
+        c.fillRect(xL - 3, y - 16, 6, 3);
+        c.fillRect(xR - 3, y - 16, 6, 3);
+      }
+
+      // машина игрока (вид сзади)
+      c.save();
+      c.translate(213, 176);
+      c.fillStyle = 'rgba(0,0,0,0.6)';
+      c.beginPath();
+      c.ellipse(0, 12, 62, 12, 0, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#0e0a0c';
+      c.fillRect(-50, 0, 18, 20);
+      c.fillRect(32, 0, 18, 20);
+      g = c.createLinearGradient(0, -46, 0, 16);
+      g.addColorStop(0, '#7a4a32');
+      g.addColorStop(0.5, '#462822');
+      g.addColorStop(1, '#1d1114');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(-52, 6);
+      c.lineTo(-54, -22);
+      c.lineTo(-40, -38);
+      c.lineTo(-24, -46);
+      c.lineTo(24, -46);
+      c.lineTo(40, -38);
+      c.lineTo(54, -22);
+      c.lineTo(52, 6);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = '#120b0d';
+      c.lineWidth = 2;
+      c.stroke();
+      c.fillStyle = '#1d1a24';
+      c.beginPath();
+      c.moveTo(-30, -36);
+      c.lineTo(30, -36);
+      c.lineTo(38, -22);
+      c.lineTo(-38, -22);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = '#120b0d';
+      c.stroke();
+      for (const sx of [-40, 40]) {
+        const lg = c.createRadialGradient(sx, -7, 1, sx, -7, 28);
+        lg.addColorStop(0, 'rgba(255, 80, 40, 0.6)');
+        lg.addColorStop(1, 'rgba(255, 60, 30, 0)');
+        c.fillStyle = lg;
+        c.fillRect(sx - 28, -35, 56, 56);
+        c.fillStyle = '#ff4a28';
+        c.fillRect(sx - 8, -10, 16, 7);
+      }
+      c.fillStyle = '#e8d6b0';
+      c.fillRect(-11, -4, 22, 8);
+      c.restore();
+
+      // дым и виньетка
+      for (let i = 0; i < 8; i++) {
+        const ph = (t * 0.35 + i * 0.13) % 1;
+        c.fillStyle = `rgba(255, 160, 100, ${0.1 * (1 - ph)})`;
+        c.beginPath();
+        c.arc(150 + i * 14 + Math.sin(t + i) * 6, 200 - ph * 50, 10 + ph * 14, 0, Math.PI * 2);
+        c.fill();
+      }
+      const v = c.createRadialGradient(213, 120, 80, 213, 120, 300);
+      v.addColorStop(0, 'rgba(0,0,0,0)');
+      v.addColorStop(1, 'rgba(6,3,6,0.6)');
+      c.fillStyle = v;
+      c.fillRect(0, 0, 426, 240);
+    }
+
+    function drawScene(kind, now) {
+      const w = sceneCanvas.width;
+      const h = sceneCanvas.height;
+      sceneCtx.setTransform(1, 0, 0, 1, 0, 0);
+      sceneCtx.clearRect(0, 0, w, h);
+      sceneCtx.fillStyle = '#0e080e';
+      sceneCtx.fillRect(0, 0, w, h);
+      if (kind !== 'garage' && kind !== 'pause') return;
+      sceneCtx.setTransform(w / W, 0, 0, h / H, 0, 0);
+      sceneCtx.imageSmoothingEnabled = true;
+      sceneCtx.imageSmoothingQuality = 'high';
+      if (kind === 'garage') drawMockGarage(sceneCtx, now);
+      else drawMockRace(sceneCtx, now);
+    }
+
+    // -----------------------------------------------------------------------------
+    // Состояние, навигация, intents
+    // -----------------------------------------------------------------------------
+    let lastIntent = null;
+
+    function showFlash(text, tone = 'info') {
+      state.flash = { text, tone, until: performance.now() + 1900 };
+      state.flashError = false;
+    }
+
+    function syncToolbar() {
+      for (const btn of screensEl.children) btn.classList.toggle('active', btn.dataset.screen === state.screen);
+      $('t-empty').checked = state.emptyRecords;
+      $('t-record').checked = state.newRecord;
+      $('t-confirm').checked = state.resetConfirm;
+      $('t-flash').checked = !!state.flashError;
+      if (lastIntent) {
+        logEl.textContent = 'intent: ' + JSON.stringify(lastIntent);
+        logEl.classList.remove('empty');
+      } else {
+        logEl.textContent = 'intent: —';
+        logEl.classList.add('empty');
+      }
+    }
+
+    function go(screen, flash = null) {
+      if (!SCREENS.includes(screen)) screen = 'home';
+      state.screen = screen;
+      state.resetConfirm = false;
+      state.flashError = false;
+      state.flash = flash || null;
+      // lastIntent не сбрасываем: в панели превью видно, какой intent привёл к переходу.
+      if (screen === 'garage') state.garageIndex = clamp(profile.selectedCar, 0, CARS.length - 1);
+      if (screen === 'pause') state.pauseIndex = 0;
+      if (screen === 'result') state.resultIndex = 0;
+      menus.reset();
+      syncToolbar();
+    }
+
+    function flashErrorText() {
+      if (state.screen === 'shop') {
+        const shortfall = Math.max(0, WEAPONS[state.shopIndex].price - profile.cash);
+        return shortfall > 0 ? `НЕ ХВАТАЕТ ${formatCash(shortfall)}` : 'НЕ ХВАТАЕТ СРЕДСТВ';
+      }
+      return 'НЕ ХВАТАЕТ $450';
+    }
+
+    function applyIntent(intent) {
+      if (!intent || !intent.type) return;
+      lastIntent = intent;
+      switch (intent.type) {
+        case 'home:activate': {
+          const map = { 1: 'garage', 2: 'shop', 3: 'records', 4: 'settings', 5: 'help' };
+          if (intent.index === 0) {
+            showFlash('СТАРТ: БЫСТРАЯ ИГРА', 'info');
+          } else {
+            go(map[intent.index] || 'home');
+          }
+          break;
+        }
+        case 'garage:prev':
+          state.garageIndex = wrap(state.garageIndex - 1, CARS.length);
+          break;
+        case 'garage:next':
+          state.garageIndex = wrap(state.garageIndex + 1, CARS.length);
+          break;
+        case 'garage:choose': {
+          profile.selectedCar = state.garageIndex;
+          const car = CARS[state.garageIndex];
+          go('home', { text: `${car.name} ВЫБРАН`, tone: 'success', until: performance.now() + 1900 });
+          break;
+        }
+        case 'garage:drag':
+          // В игре main.js начнёт вращение 3D-машины; в превью просто показываем intent.
+          break;
+        case 'shop:select':
+          state.shopIndex = clamp(Math.round(Number(intent.index) || 0), 0, WEAPONS.length - 1);
+          break;
+        case 'shop:action': {
+          const idx = clamp(state.shopIndex, 0, WEAPONS.length - 1);
+          const weapon = WEAPONS[idx];
+          const owned = profile.ownedWeapons.includes(idx);
+          if (owned) {
+            if (profile.selectedWeapon === idx) showFlash('УЖЕ УСТАНОВЛЕНО', 'info');
+            else {
+              profile.selectedWeapon = idx;
+              showFlash(`УСТАНОВЛЕНО: ${weapon.name}`, 'success');
+            }
+          } else if (profile.cash < weapon.price) {
+            showFlash(`НЕ ХВАТАЕТ ${formatCash(weapon.price - profile.cash)}`, 'error');
+          } else {
+            profile.cash -= weapon.price;
+            profile.ownedWeapons.push(idx);
+            profile.ownedWeapons.sort((a, b) => a - b);
+            profile.selectedWeapon = idx;
+            showFlash(`КУПЛЕНО: ${weapon.name}`, 'success');
+          }
+          break;
+        }
+        case 'settings:step': {
+          const row = Number(intent.row);
+          const delta = Number(intent.delta) < 0 ? -1 : 1;
+          if (row === 0) profile.musicVolume = clamp(Math.round((profile.musicVolume + delta * 0.1) * 100) / 100, 0, 1);
+          else if (row === 1) profile.sfxVolume = clamp(Math.round((profile.sfxVolume + delta * 0.1) * 100) / 100, 0, 1);
+          break;
+        }
+        case 'settings:toggle':
+          if (intent.key === 'crt') profile.crt = !profile.crt;
+          else if (intent.key === 'shake') profile.shake = !profile.shake;
+          break;
+        case 'settings:reset':
+          state.resetConfirm = true;
+          break;
+        case 'settings:reset-cancel':
+          state.resetConfirm = false;
+          break;
+        case 'settings:reset-confirm':
+          resetProfileData();
+          state.resetConfirm = false;
+          showFlash('ПРОГРЕСС СБРОШЕН', 'success');
+          break;
+        case 'pause:resume':
+          go('home', { text: 'ЗАЕЗД ПРОДОЛЖЕН', tone: 'info', until: performance.now() + 1900 });
+          break;
+        case 'pause:restart':
+          go('home', { text: 'НОВЫЙ ЗАЕЗД', tone: 'success', until: performance.now() + 1900 });
+          break;
+        case 'pause:menu':
+          go('home');
+          break;
+        case 'result:again':
+          go('home', { text: 'НОВЫЙ ЗАЕЗД', tone: 'success', until: performance.now() + 1900 });
+          break;
+        case 'result:menu':
+          go('home');
+          break;
+        case 'back':
+          go('home');
+          break;
+        default:
+          break;
+      }
+      syncToolbar();
+    }
+
+    // -----------------------------------------------------------------------------
+    // Ввод
+    // -----------------------------------------------------------------------------
+    function toVirtual(e) {
+      const r = uiCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - r.left) / Math.max(1, r.width)) * W,
+        y: ((e.clientY - r.top) / Math.max(1, r.height)) * H,
+      };
+    }
+
+    uiCanvas.addEventListener('pointermove', (e) => {
+      const p = toVirtual(e);
+      uiCanvas.style.cursor = menus ? menus.pointerMove(p.x, p.y) : 'default';
+    });
+    uiCanvas.addEventListener('pointerleave', () => {
+      if (menus) menus.pointerMove(-9999, -9999);
+      uiCanvas.style.cursor = 'default';
+    });
+    uiCanvas.addEventListener('pointerdown', (e) => {
+      if (e.button != null && e.button !== 0) return;
+      e.preventDefault();
+      uiCanvas.focus({ preventScroll: true });
+      const p = toVirtual(e);
+      const intent = menus ? menus.pointerDown(p.x, p.y) : null;
+      if (intent) applyIntent(intent);
+    });
+    uiCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    function activateCurrent() {
+      switch (state.screen) {
+        case 'home':
+          return applyIntent({ type: 'home:activate', index: state.menuIndex });
+        case 'garage':
+          return applyIntent({ type: 'garage:choose' });
+        case 'shop':
+          return applyIntent({ type: 'shop:action' });
+        case 'records':
+        case 'help':
+          return go('home');
+        case 'settings': {
+          if (state.resetConfirm) return applyIntent({ type: 'settings:reset-confirm' });
+          if (state.settingsIndex <= 1) return applyIntent({ type: 'settings:step', row: state.settingsIndex, delta: 1 });
+          if (state.settingsIndex === 2) return applyIntent({ type: 'settings:toggle', key: 'crt' });
+          if (state.settingsIndex === 3) return applyIntent({ type: 'settings:toggle', key: 'shake' });
+          return applyIntent({ type: 'settings:reset' });
+        }
+        case 'pause':
+          return applyIntent({
+            type: state.pauseIndex === 0 ? 'pause:resume' : state.pauseIndex === 1 ? 'pause:restart' : 'pause:menu',
+          });
+        case 'result':
+          return applyIntent({ type: state.resultIndex === 0 ? 'result:again' : 'result:menu' });
+        default:
+          return null;
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      const k = e.code;
+      if (k === 'Escape' || k === 'Backspace') {
+        e.preventDefault();
+        if (state.resetConfirm) applyIntent({ type: 'settings:reset-cancel' });
+        else if (state.screen !== 'home') go('home');
+        return;
+      }
+      if (k === 'Enter' || k === 'Space' || k === 'NumpadEnter') {
+        e.preventDefault();
+        activateCurrent();
+        return;
+      }
+      if (/^Digit[1-8]$/.test(k)) {
+        e.preventDefault();
+        lastIntent = null;
+        go(SCREENS[Number(k.slice(5)) - 1]);
+        return;
+      }
+      const upDown = k === 'ArrowUp' || k === 'KeyW' ? -1 : k === 'ArrowDown' || k === 'KeyS' ? 1 : 0;
+      const leftRight = k === 'ArrowLeft' || k === 'KeyA' ? -1 : k === 'ArrowRight' || k === 'KeyD' ? 1 : 0;
+      if (!upDown && !leftRight) return;
+      e.preventDefault();
+      if (state.resetConfirm) return;
+      switch (state.screen) {
+        case 'home':
+          if (upDown) state.menuIndex = wrap(state.menuIndex + upDown, MENU_ITEMS.length);
+          break;
+        case 'garage':
+          state.garageIndex = wrap(state.garageIndex + (upDown || leftRight), CARS.length);
+          break;
+        case 'shop':
+          state.shopIndex = wrap(state.shopIndex + (upDown || leftRight), WEAPONS.length);
+          break;
+        case 'settings':
+          if (upDown) state.settingsIndex = wrap(state.settingsIndex + upDown, SETTINGS_ROWS.length);
+          else if (state.settingsIndex <= 1) applyIntent({ type: 'settings:step', row: state.settingsIndex, delta: leftRight });
+          else if (state.settingsIndex <= 3)
+            applyIntent({ type: 'settings:toggle', key: state.settingsIndex === 2 ? 'crt' : 'shake' });
+          break;
+        case 'pause':
+          state.pauseIndex = wrap(state.pauseIndex + (upDown || leftRight), 3);
+          break;
+        case 'result':
+          state.resultIndex = wrap(state.resultIndex + (upDown || leftRight), 2);
+          break;
+        default:
+          break;
+      }
+      syncToolbar();
+    });
+
+    // -----------------------------------------------------------------------------
+    // Панель управления превью
+    // -----------------------------------------------------------------------------
+    const screensEl = $('screens');
+    for (const [id, label] of SCREEN_LABELS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.screen = id;
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        lastIntent = null;
+        go(id);
+      });
+      screensEl.appendChild(b);
+    }
+    $('t-empty').addEventListener('change', (e) => {
+      state.emptyRecords = e.target.checked;
+      lastIntent = null;
+      syncToolbar();
+    });
+    $('t-record').addEventListener('change', (e) => {
+      state.newRecord = e.target.checked;
+      lastIntent = null;
+      syncToolbar();
+    });
+    $('t-confirm').addEventListener('change', (e) => {
+      if (e.target.checked) {
+        if (state.screen !== 'settings') {
+          lastIntent = null;
+          go('settings');
+        }
+        state.resetConfirm = true;
+      } else {
+        state.resetConfirm = false;
+      }
+      lastIntent = null;
+      syncToolbar();
+    });
+    $('t-flash').addEventListener('change', (e) => {
+      state.flashError = e.target.checked;
+      state.flash = e.target.checked ? { text: flashErrorText(), tone: 'error', until: Infinity } : null;
+      lastIntent = null;
+      syncToolbar();
+    });
+    $('btn-reset').addEventListener('click', () => {
+      resetProfileData();
+      state.resetConfirm = false;
+      showFlash('ПРОФИЛЬ СБРОШЕН', 'info');
+      lastIntent = null;
+      syncToolbar();
+    });
+
+    // -----------------------------------------------------------------------------
+    // Размеры канваса и цикл отрисовки
+    // -----------------------------------------------------------------------------
+    let cw = 0;
+    let ch = 0;
+    function fit() {
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (w !== cw || h !== ch) {
+        cw = w;
+        ch = h;
+        sceneCanvas.width = w;
+        sceneCanvas.height = h;
+        uiCanvas.width = w;
+        uiCanvas.height = h;
+      }
+    }
+    window.addEventListener('resize', fit);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(stage);
+
+    function frame(now) {
+      fit();
+      const view = buildView(now);
+      drawScene(view.screen, now);
+      uiCtx.setTransform(uiCanvas.width / W, 0, 0, uiCanvas.height / H, 0, 0);
+      uiCtx.clearRect(0, 0, W, H);
+      menus.render(uiCtx, view, now);
+      requestAnimationFrame(frame);
+    }
+
+    // -----------------------------------------------------------------------------
+    // Старт
+    // -----------------------------------------------------------------------------
+    async function main() {
+      try {
+        await loadFonts();
+        const entries = await Promise.all(Object.entries(UI_FILES).map(async ([k, src]) => [k, await loadImage(src)]));
+        const ui = Object.fromEntries(entries);
+        menus = createMenus({ assets: { ui }, fontsReady: true });
+        menus.reset();
+        syncToolbar();
+        fit();
+        requestAnimationFrame((now) => {
+          // первый кадр
+          const view = buildView(now);
+          drawScene(view.screen, now);
+          uiCtx.setTransform(uiCanvas.width / W, 0, 0, uiCanvas.height / H, 0, 0);
+          uiCtx.clearRect(0, 0, W, H);
+          menus.render(uiCtx, view, now);
+          requestAnimationFrame(frame);
+          window.__RM_READY = true;
+        });
+      } catch (err) {
+        console.error(err);
+        logEl.textContent = 'Ошибка загрузки: ' + (err && err.message ? err.message : err);
+        logEl.classList.remove('empty');
+        window.__RM_ERROR = String(err && err.stack ? err.stack : err);
+      }
+    }
+
+    window.__RM = {
+      state,
+      profile,
+      get menus() { return menus; },
+      go,
+      applyIntent,
+      buildView,
+      buildResult,
+      get lastIntent() { return lastIntent; },
+      resetProfileData,
+    };
+
+    main();
+  </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+{
+  "apiKeys": [
+    "unlock",
+    "playMusic",
+    "stopMusic",
+    "pauseMusic",
+    "resumeMusic",
+    "setMusicVolume",
+    "setSfxVolume",
+    "sfx",
+    "setEngine",
+    "getState"
+  ],
+  "exports": [
+    "createAudio"
+  ],
+  "state0": {
+    "unlocked": false,
+    "music": null,
+    "ctxState": "uninitialized"
+  },
+  "sfxBefore": false,
+  "beforeUnlock": {
+    "unlocked": false,
+    "music": "menu",
+    "ctxState": "uninitialized"
+  },
+  "trackGain": {
+    "menu": 1.75,
+    "race": 0.9
+  },
+  "apiKeys2": [
+    "unlock",
+    "playMusic",
+    "stopMusic",
+    "pauseMusic",
+    "resumeMusic",
+    "setMusicVolume",
+    "setSfxVolume",
+    "sfx",
+    "setEngine",
+    "getState"
+  ],
+  "afterUnlock": {
+    "unlocked": true,
+    "music": "menu",
+    "ctxState": "running"
+  },
+  "menu": {
+    "maxMusicRms": 0.20388974420542472,
+    "maxMasterRms": 0.18646543874979812,
+    "maxMasterPeak": 0.494732528924942,
+    "pos": 1.922
+  },
+  "pause": {
+    "pos1": 1.9913333333333332,
+    "pos2": 1.9913333333333332,
+    "maxMasterRms": 0,
+    "paused": true
+  },
+  "resume": {
+    "maxMasterRms": 0.17424673579922922,
+    "pos": 3.3920000000000003,
+    "paused": false
+  },
+  "race": {
+    "maxMasterRms": 0.2055838843147961,
+    "maxMasterPeak": 0.8167877197265625,
+    "bpm": 176.00004693334586,
+    "trackGain": 0.9
+  },
+  "loop": {
+    "loops": 1,
+    "postCount": 18,
+    "postMaxMasterRms": 0.21011586935742202,
+    "maxMasterPeak": 0.8849464654922485,
+    "lastPos": 2.1579786666667182
+  },
+  "sfx": {
+    "ui_move": {
+      "ok": true,
+      "maxMasterPeak": 0.17298144102096558
+    },
+    "shoot_shotgun": {
+      "ok": true,
+      "maxMasterPeak": 0.8345288634300232
+    },
+    "explosion": {
+      "ok": true,
+      "maxMasterPeak": 0.8782350420951843
+    },
+    "finish": {
+      "ok": true,
+      "maxMasterPeak": 0.3194190263748169
+    }
+  },
+  "sfxUnknown": false,
+  "engine": {
+    "lowRms": 0.03751974219717534,
+    "highRms": 0.0713666058608656,
+    "offRms": 0,
+    "nodesAfterOff": false
+  },
+  "offline": {
+    "race": {
+      "peak": 0.933246,
+      "rmsDb": -18.61,
+      "clipped": 0,
+      "over90": 0.0045,
+      "centroidHz": 986.4,
+      "bands": {
+        "sub": 8.14,
+        "bass": 45.19,
+        "lowmid": 21.53,
+        "mid": 11.88,
+        "highmid": 10.54,
+        "high": 2.72
+      }
+    },
+    "menu": {
+      "peak": 0.933246,
+      "rmsDb": -17.47,
+      "clipped": 0,
+      "over90": 0.1156,
+      "centroidHz": 695.2,
+      "bands": {
+        "sub": 11.32,
+        "bass": 46.47,
+        "lowmid": 22.13,
+        "mid": 13.84,
+        "highmid": 3.76,
+        "high": 2.47
+      }
+    }
+  },
+  "config": {
+    "lookahead": 0.25,
+    "tickMs": 30,
+    "scheduleLead": 0.07,
+    "offlineLead": 0.05,
+    "defaultMusicVolume": 0.8,
+    "defaultSfxVolume": 0.85,
+    "trackGain": {
+      "menu": 1.75,
+      "race": 0.9
+    },
+    "master": {
+      "threshold": -14,
+      "knee": 10,
+      "ratio": 3,
+      "attack": 0.005,
+      "release": 0.2,
+      "preLimiter": 0.86
+    },
+    "fx": {
+      "reverbReturn": 0.46,
+      "delayFeedback": 0.27,
+      "delayReturn": 0.36,
+      "delayFeedbackLp": 2800,
+      "chorusDelay": 0.019,
+      "chorusDepth": 0.0032,
+      "chorusRate": 0.37,
+      "chorusReturn": 0.52,
+      "haasDelay": 0.017,
+      "haasPan": 0.62
+    },
+    "songFiles": {
+      "menu": "Poet.mid",
+      "race": "RedSector.mid"
+    }
+  },
+  "songs": {
+    "menu": {
+      "title": "Poet",
+      "notes": 3799,
+      "duration": 210.000168,
+      "bpm": 144,
+      "tracks": 8
+    },
+    "race": {
+      "title": "RedSector",
+      "notes": 4927,
+      "duration": 147.272688,
+      "bpm": 176,
+      "tracks": 6
+    }
+  },
+  "consoleErrors": [],
+  "smokePassed": true,
+  "failures": [],
+  "generatedAt": "2026-12-20T18:52:46.525Z"
+}

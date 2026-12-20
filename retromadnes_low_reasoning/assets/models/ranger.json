@@ -1,0 +1,22 @@
+{
+  "id": "ranger",
+  "bounds": [
+    [
+      -1.246,
+      -2.268,
+      0
+    ],
+    [
+      1.246,
+      2.198,
+      2.562
+    ]
+  ],
+  "groups": [
+    {
+      "texture": "car_ranger.jpg",
+      "offset": 0,
+      "count": 2088
+    }
+  ]
+}
